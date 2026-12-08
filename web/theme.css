@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  --ink: #dce7ec;
+  --muted: #9aaeb8;
+  --base: #10171d;
+  --panel: #172229;
+  --line: #30434d;
+  --wash: #1d3036;
+  --mint: #81dfc4;
+  --amber: #ffca8a;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--base); }
+p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.55; }
+h1, h2 { margin: 0; font-weight: 650; }
+h1 { font-size: 1.9rem; letter-spacing: .03em; }
+h2 { font-size: 1rem; letter-spacing: .02em; }
+button, select, input {
+  background: var(--base); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 5px; padding: .52rem .7rem; font: inherit; font-size: .8rem;
+}
+label { color: var(--muted); font-size: .8rem; }
+button { cursor: pointer; }
+button:hover, select:hover { border-color: var(--mint); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+button.primary { background: var(--mint); color: #102822; border-color: var(--mint); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: .83rem; font-variant-numeric: tabular-nums; text-align: left; }
+th, td { padding: .62rem .5rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }

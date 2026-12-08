@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>脉栅 · 在线接收站</title>
+  <link rel="stylesheet" href="/panel/theme.css">
+  <link rel="stylesheet" href="/panel/layout.css">
+  <script type="module" src="/panel/workbench.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">▟</span><strong>脉栅</strong><span class="brand-note">块设备时延接收站</span></div>
+    <div class="live-state" id="connection" role="status">正在连接</div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div><h1>在线观测</h1><p id="identity">等待读取进程标识</p></div>
+      <button type="button" id="reload">刷新读数</button>
+    </div>
+    <section class="meters" aria-label="当前实例">
+      <div><span>策略代次</span><strong id="revision">–</strong><small id="current-mode">等待策略</small></div>
+      <div><span>在途批段</span><strong id="inflight">–</strong><small id="admission">等待接纳额度</small></div>
+      <div><span>累计留证</span><strong id="written">–</strong><small id="frames">等待介质统计</small></div>
+      <div><span>常驻内存</span><strong id="rss">–</strong><small id="sysio">等待 Linux 采样</small></div>
+    </section>
+    <div class="columns">
+      <section class="bay">
+        <div class="bay-title"><div><h2>探针拍窗</h2><p id="watermark">选择探针查看封线</p></div><label>探针 <select id="probe" aria-label="探针"></select></label></div>
+        <div class="chart-control"><label>拍窗 <select id="window" aria-label="拍窗"></select></label><label>操作 <select id="operation"><option value="read">读取</option><option value="write">写入</option><option value="flush">刷盘</option></select></label><span id="window-state"></span></div>
+        <div id="plot" class="plot" role="img" aria-label="延迟直方图"></div>
+        <div class="chart-footer"><span id="distribution">等待样本</span><span id="receipt"></span></div>
+      </section>
+      <section class="bay">
+        <div class="bay-title"><div><h2>留证策略</h2><p>新策略从下一笔接纳起生效</p></div></div>
+        <form id="policy">
+          <label>档位<select name="mode"><option value="quiet">关闭留证</option><option value="bundle">合批留证</option><option value="forensic">分段留证</option></select></label>
+          <div class="form-pair"><label>在途上限<input name="inflight" type="number" min="1" max="12" required></label><label>每批样本上限<input name="samples" type="number" min="1" max="512" required></label></div>
+          <div class="actions"><button class="primary" type="submit">发布策略</button><button type="button" id="restore">复原上一份</button></div>
+        </form>
+        <p id="policy-note" class="notice" role="status"></p>
+        <ul id="recent-editions" class="notations" aria-label="最近策略变更"></ul>
+      </section>
+      <section class="bay span">
+        <div class="bay-title"><div><h2>留证尾部</h2><p id="medium">等待读取留证片段</p></div><button id="fetch-evidence" type="button">读取留证</button></div>
+        <div class="table-scroll"><table><thead><tr><th>帧号</th><th>探针</th><th>批段序号</th><th>接纳代次</th><th>样本数</th></tr></thead><tbody id="evidence"></tbody></table></div>
+      </section>
+      <section class="bay span">
+        <div class="bay-title"><div><h2>在途批段</h2><p>按接纳时的策略代次列出</p></div></div>
+        <div class="table-scroll"><table><thead><tr><th>探针</th><th>批段序号</th><th>接纳代次</th><th>已在途</th></tr></thead><tbody id="active"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "language": "Python 3.12 + HTML/CSS/JavaScript",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q gaugebraid",
+  "workflow_checks": [
+    {
+      "workflow_id": "intake",
+      "command": "python3 -m gaugebraid.operator verify intake"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "python3 -m gaugebraid.operator verify intake"
+    },
+    {
+      "workflow_id": "frontier",
+      "command": "python3 -m gaugebraid.operator verify windows"
+    },
+    {
+      "workflow_id": "distribution",
+      "command": "python3 -m gaugebraid.operator verify windows"
+    },
+    {
+      "workflow_id": "append",
+      "command": "python3 -m gaugebraid.operator verify evidence"
+    },
+    {
+      "workflow_id": "evidence",
+      "command": "python3 -m gaugebraid.operator verify evidence"
+    },
+    {
+      "workflow_id": "publish",
+      "command": "python3 -m gaugebraid.operator verify online"
+    },
+    {
+      "workflow_id": "restore",
+      "command": "python3 -m gaugebraid.operator verify online"
+    },
+    {
+      "workflow_id": "pressure",
+      "command": "python3 -m gaugebraid.operator verify pressure"
+    },
+    {
+      "workflow_id": "overview",
+      "command": "python3 -m gaugebraid.operator verify workbench"
+    }
+  ]
+}

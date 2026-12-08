@@ -1,0 +1,342 @@
+{
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "http",
+      "name": "HTTP 接线",
+      "responsibility": "解析请求、路由并映射状态",
+      "paths": [
+        "gaugebraid/server.py",
+        "gaugebraid/http_body.py",
+        "gaugebraid/routes.py",
+        "gaugebraid/faults.py",
+        "gaugebraid/__main__.py"
+      ]
+    },
+    {
+      "id": "batch",
+      "name": "批段协议",
+      "responsibility": "校验样本域和批段摘要",
+      "paths": [
+        "gaugebraid/sample.py",
+        "gaugebraid/batches.py"
+      ]
+    },
+    {
+      "id": "admission",
+      "name": "接纳额度",
+      "responsibility": "原子预留接单额度并固定代次",
+      "paths": [
+        "gaugebraid/admission.py"
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "留证策略",
+      "responsibility": "校验发布内容、比较代次和复原",
+      "paths": [
+        "gaugebraid/profile.py",
+        "gaugebraid/timeline.py"
+      ]
+    },
+    {
+      "id": "probes",
+      "name": "探针账面",
+      "responsibility": "串行核对序号和更新接单回执",
+      "paths": [
+        "gaugebraid/registry.py",
+        "gaugebraid/station.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py"
+      ]
+    },
+    {
+      "id": "windows",
+      "name": "事件拍窗",
+      "responsibility": "合并操作直方图并推进封线",
+      "paths": [
+        "gaugebraid/windows.py",
+        "gaugebraid/histogram.py"
+      ]
+    },
+    {
+      "id": "journal",
+      "name": "原始留证",
+      "responsibility": "编码留证帧、同步轮转并读取尾部",
+      "paths": [
+        "gaugebraid/journal.py",
+        "gaugebraid/frames.py",
+        "gaugebraid/segment.py"
+      ]
+    },
+    {
+      "id": "process",
+      "name": "进程采样",
+      "responsibility": "采样 Linux 进程身份及计数",
+      "paths": [
+        "gaugebraid/process.py"
+      ]
+    },
+    {
+      "id": "operator",
+      "name": "演练入口",
+      "responsibility": "构造可重复样本并从真实客户端核对",
+      "paths": [
+        "gaugebraid/operator.py",
+        "gaugebraid/bench.py",
+        "gaugebraid/client.py",
+        "gaugebraid/demo.py",
+        "gaugebraid/inspect_run.py"
+      ]
+    },
+    {
+      "id": "console",
+      "name": "浏览器工作台",
+      "responsibility": "展示接单、拍窗、留证和在线发布",
+      "paths": [
+        "gaugebraid/assets.py",
+        "web"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "intake",
+      "name": "接收批段",
+      "entry": "POST /probes/{probe}/batches",
+      "success": "更新回执与直方分布",
+      "failure": "序号冲突或语义无效时整个批段不入账",
+      "verification": "python3 -m gaugebraid.operator verify intake",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "校验样本域和批段摘要",
+        "原子预留接单额度并固定代次",
+        "串行核对序号和更新接单回执",
+        "合并操作直方图并推进封线",
+        "编码留证帧、同步轮转并读取尾部",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "batch",
+        "admission",
+        "probes",
+        "windows",
+        "journal",
+        "operator"
+      ]
+    },
+    {
+      "id": "replay",
+      "name": "确认重投",
+      "entry": "POST /probes/{probe}/batches",
+      "success": "最近相同批段返回原回执",
+      "failure": "同序异载荷拒绝",
+      "verification": "python3 -m gaugebraid.operator verify intake",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "校验样本域和批段摘要",
+        "原子预留接单额度并固定代次",
+        "串行核对序号和更新接单回执",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "batch",
+        "admission",
+        "probes",
+        "operator"
+      ]
+    },
+    {
+      "id": "frontier",
+      "name": "推进封线",
+      "entry": "POST /probes/{probe}/frontier",
+      "success": "旧拍窗不可再接单，保留视图推进",
+      "failure": "倒退或未对齐被拒绝",
+      "verification": "python3 -m gaugebraid.operator verify windows",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "串行核对序号和更新接单回执",
+        "合并操作直方图并推进封线",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "probes",
+        "windows",
+        "operator"
+      ]
+    },
+    {
+      "id": "distribution",
+      "name": "核对操作分布",
+      "entry": "GET /probes/{probe}",
+      "success": "桶计数、极值、封窗一致",
+      "failure": "越过开放范围的批段拒绝",
+      "verification": "python3 -m gaugebraid.operator verify windows",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "串行核对序号和更新接单回执",
+        "合并操作直方图并推进封线",
+        "展示接单、拍窗、留证和在线发布",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "probes",
+        "windows",
+        "console",
+        "operator"
+      ]
+    },
+    {
+      "id": "append",
+      "name": "追加与轮转留证",
+      "entry": "POST /probes/{probe}/batches",
+      "success": "完整帧入片且最多保留两片",
+      "failure": "介质写入错误时批段不接纳",
+      "verification": "python3 -m gaugebraid.operator verify evidence",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "校验样本域和批段摘要",
+        "原子预留接单额度并固定代次",
+        "串行核对序号和更新接单回执",
+        "编码留证帧、同步轮转并读取尾部",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "batch",
+        "admission",
+        "probes",
+        "journal",
+        "operator"
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "抽查原始留证",
+      "entry": "GET /evidence",
+      "success": "尾帧序号及已保留批段可读",
+      "failure": "超出尾读条数上限拒绝",
+      "verification": "python3 -m gaugebraid.operator verify evidence",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "编码留证帧、同步轮转并读取尾部",
+        "展示接单、拍窗、留证和在线发布",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "journal",
+        "console",
+        "operator"
+      ]
+    },
+    {
+      "id": "publish",
+      "name": "原地发布",
+      "entry": "POST /publish",
+      "success": "后续接单使用新策略，已接单继续使用原代次",
+      "failure": "旧期望代次拒绝",
+      "verification": "python3 -m gaugebraid.operator verify online",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "校验发布内容、比较代次和复原",
+        "原子预留接单额度并固定代次",
+        "串行核对序号和更新接单回执",
+        "采样 Linux 进程身份及计数",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "policy",
+        "admission",
+        "probes",
+        "process",
+        "operator"
+      ]
+    },
+    {
+      "id": "restore",
+      "name": "原地复原",
+      "entry": "POST /restore",
+      "success": "上一配置以新代次生效",
+      "failure": "无可复原历史或旧代次拒绝",
+      "verification": "python3 -m gaugebraid.operator verify online",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "校验发布内容、比较代次和复原",
+        "原子预留接单额度并固定代次",
+        "采样 Linux 进程身份及计数",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "policy",
+        "admission",
+        "process",
+        "operator"
+      ]
+    },
+    {
+      "id": "pressure",
+      "name": "接纳饱和",
+      "entry": "POST /probes/{probe}/batches",
+      "success": "完成的接单释放额度",
+      "failure": "超额度返回繁忙",
+      "verification": "python3 -m gaugebraid.operator verify pressure",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "原子预留接单额度并固定代次",
+        "校验发布内容、比较代次和复原",
+        "串行核对序号和更新接单回执",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "admission",
+        "policy",
+        "probes",
+        "operator"
+      ]
+    },
+    {
+      "id": "overview",
+      "name": "对照进程与工作台",
+      "entry": "GET /live 与 /",
+      "success": "工作台读出同一进程的回执、策略与计数",
+      "failure": "Linux 计数不可用时明确标示",
+      "verification": "python3 -m gaugebraid.operator verify workbench",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "采样 Linux 进程身份及计数",
+        "原子预留接单额度并固定代次",
+        "展示接单、拍窗、留证和在线发布",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "process",
+        "admission",
+        "console",
+        "operator"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "批段摘要幂等",
+      "探针内提交互斥",
+      "事件拍半开窗与封线淘汰",
+      "按块操作直方计数",
+      "接单时冻结策略",
+      "代次比较发布与复原",
+      "有界全局接单票据",
+      "同步粒度分档",
+      "不拆批段的帧轮转",
+      "Linux 进程身份交叉观测"
+    ]
+  }
+}

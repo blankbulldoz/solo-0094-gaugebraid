@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.gaugebraid-data/
+.DS_Store

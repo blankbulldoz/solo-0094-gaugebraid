@@ -1,0 +1,2196 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "系统与存储",
+  "project_subdirection": "运行态黑盒剖析与原地热修",
+  "supported_task_types": [
+    "功能开发",
+    "功能优化",
+    "质量保障",
+    "问题排查与诊断",
+    "部署运维"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "新操作员工作流可同时消费回执、封窗与留证等独立事实",
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/batches.py",
+        "gaugebraid/bench.py",
+        "gaugebraid/frames.py",
+        "gaugebraid/histogram.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/process.py",
+        "gaugebraid/profile.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py",
+        "gaugebraid/routes.py",
+        "gaugebraid/sample.py",
+        "gaugebraid/segment.py",
+        "gaugebraid/server.py",
+        "gaugebraid/station.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/windows.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "既有接单、在线代次及留证轮转可构造有界性能和正确性权衡",
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/batches.py",
+        "gaugebraid/bench.py",
+        "gaugebraid/frames.py",
+        "gaugebraid/histogram.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/process.py",
+        "gaugebraid/profile.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py",
+        "gaugebraid/routes.py",
+        "gaugebraid/sample.py",
+        "gaugebraid/segment.py",
+        "gaugebraid/server.py",
+        "gaugebraid/station.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/windows.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "并发封线、接单与重复提交可通过公开结果重建有效顺序",
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/batches.py",
+        "gaugebraid/bench.py",
+        "gaugebraid/frames.py",
+        "gaugebraid/histogram.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/process.py",
+        "gaugebraid/profile.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py",
+        "gaugebraid/routes.py",
+        "gaugebraid/sample.py",
+        "gaugebraid/segment.py",
+        "gaugebraid/server.py",
+        "gaugebraid/station.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/windows.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "可在同一 Linux 实例对照档位、批段大小和介质计数归因",
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/batches.py",
+        "gaugebraid/bench.py",
+        "gaugebraid/frames.py",
+        "gaugebraid/histogram.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/process.py",
+        "gaugebraid/profile.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py",
+        "gaugebraid/routes.py",
+        "gaugebraid/sample.py",
+        "gaugebraid/segment.py",
+        "gaugebraid/server.py",
+        "gaugebraid/station.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/windows.py"
+      ]
+    },
+    "部署运维": {
+      "status": "supported",
+      "reason": "容器可使用定额卷重现真实留证失败并用公开控制面恢复聚合",
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/batches.py",
+        "gaugebraid/bench.py",
+        "gaugebraid/frames.py",
+        "gaugebraid/histogram.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/process.py",
+        "gaugebraid/profile.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py",
+        "gaugebraid/routes.py",
+        "gaugebraid/sample.py",
+        "gaugebraid/segment.py",
+        "gaugebraid/server.py",
+        "gaugebraid/station.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/windows.py"
+      ]
+    },
+    "代码重构": {
+      "status": "unsupported",
+      "reason": "已见锁与状态职责分离，未核实需要保持行为的独立困难级重构交付"
+    },
+    "依赖升级与迁移": {
+      "status": "unsupported",
+      "reason": "标准库实现且单一布局，未核实稳定的迁移对象与历史用户输入"
+    },
+    "项目维护": {
+      "status": "unsupported",
+      "reason": "目前核实的持续使用难点已归入部署和诊断，未核实独立维护交付"
+    },
+    "技术讨论": {
+      "status": "unsupported",
+      "reason": "本批核实的观察问题采用可复测诊断，未形成独立讨论交付"
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "目前公开操作为单个接收站，未核实独立的跨资源主交付"
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "健康工作流已验证，未确认自然可复现且应修复的缺陷"
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "质量保障": 15,
+      "问题排查与诊断": 15,
+      "部署运维": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "receipt",
+      "label": "批段回执",
+      "relations": [
+        "receipt.observed_by.intake"
+      ],
+      "invariants": [
+        "同一内容重试保持计数"
+      ]
+    },
+    {
+      "id": "sequence",
+      "label": "提交序号",
+      "relations": [
+        "sequence.observed_by.intake"
+      ],
+      "invariants": [
+        "序号连续"
+      ]
+    },
+    {
+      "id": "coverage",
+      "label": "拍窗覆盖",
+      "relations": [
+        "coverage.observed_by.frontier"
+      ],
+      "invariants": [
+        "已淘汰与无数据由保留边界区分"
+      ]
+    },
+    {
+      "id": "buckets",
+      "label": "操作分布",
+      "relations": [
+        "buckets.observed_by.intake"
+      ],
+      "invariants": [
+        "按操作及桶上界计数"
+      ]
+    },
+    {
+      "id": "frontier",
+      "label": "探针封线",
+      "relations": [
+        "frontier.observed_by.frontier"
+      ],
+      "invariants": [
+        "封线对齐且不倒退"
+      ]
+    },
+    {
+      "id": "frame",
+      "label": "留证帧",
+      "relations": [
+        "frame.observed_by.append"
+      ],
+      "invariants": [
+        "同一接单归属同一代次和帧号"
+      ]
+    },
+    {
+      "id": "rollover",
+      "label": "介质片段",
+      "relations": [
+        "rollover.observed_by.append"
+      ],
+      "invariants": [
+        "保留最近两片"
+      ]
+    },
+    {
+      "id": "retention",
+      "label": "留证尾读",
+      "relations": [
+        "retention.observed_by.evidence"
+      ],
+      "invariants": [
+        "有界尾读按帧号递增"
+      ]
+    },
+    {
+      "id": "sync",
+      "label": "留证档位",
+      "relations": [
+        "sync.observed_by.append"
+      ],
+      "invariants": [
+        "留证档位得到同语义原始帧"
+      ]
+    },
+    {
+      "id": "ticket",
+      "label": "活动接单",
+      "relations": [
+        "ticket.observed_by.pressure"
+      ],
+      "invariants": [
+        "接纳时策略在批段生命周期固定"
+      ]
+    },
+    {
+      "id": "fence",
+      "label": "生效代次",
+      "relations": [
+        "fence.observed_by.publish"
+      ],
+      "invariants": [
+        "过期发布不覆盖较新策略"
+      ]
+    },
+    {
+      "id": "restore",
+      "label": "复原",
+      "relations": [
+        "restore.observed_by.restore"
+      ],
+      "invariants": [
+        "复原后代次继续递增"
+      ]
+    },
+    {
+      "id": "capacity",
+      "label": "接单空间",
+      "relations": [
+        "capacity.observed_by.pressure"
+      ],
+      "invariants": [
+        "退出释放额度"
+      ]
+    },
+    {
+      "id": "medium",
+      "label": "介质状态",
+      "relations": [
+        "medium.observed_by.append"
+      ],
+      "invariants": [
+        "失败批段不合并到拍窗"
+      ]
+    },
+    {
+      "id": "identity",
+      "label": "服务进程",
+      "relations": [
+        "identity.observed_by.overview"
+      ],
+      "invariants": [
+        "原地策略变化继续使用同一启动身份"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "receipt",
+      "states": [
+        "awaited",
+        "accepted",
+        "replayed",
+        "superseded"
+      ],
+      "transitions": [
+        "awaited->accepted",
+        "accepted->replayed",
+        "accepted->superseded"
+      ],
+      "invariants": [
+        "重试不再次计数"
+      ]
+    },
+    {
+      "subject": "frontier",
+      "states": [
+        "open",
+        "sealed",
+        "evicted"
+      ],
+      "transitions": [
+        "open->sealed",
+        "sealed->evicted"
+      ],
+      "invariants": [
+        "封线不能倒退"
+      ]
+    },
+    {
+      "subject": "frame",
+      "states": [
+        "pending",
+        "retained",
+        "rotated"
+      ],
+      "transitions": [
+        "pending->retained",
+        "retained->rotated"
+      ],
+      "invariants": [
+        "帧号仅在成功追加后推进"
+      ]
+    },
+    {
+      "subject": "ticket",
+      "states": [
+        "available",
+        "active",
+        "finished",
+        "failed"
+      ],
+      "transitions": [
+        "available->active",
+        "active->finished",
+        "active->failed"
+      ],
+      "invariants": [
+        "完成与失败都释放票据"
+      ]
+    },
+    {
+      "subject": "fence",
+      "states": [
+        "current",
+        "previous",
+        "restored"
+      ],
+      "transitions": [
+        "current->previous",
+        "previous->restored"
+      ],
+      "invariants": [
+        "复原得到新代次"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "identity",
+      "occupied_by": [
+        "intake"
+      ],
+      "available": true
+    },
+    {
+      "family": "sequence",
+      "occupied_by": [
+        "intake"
+      ],
+      "available": true
+    },
+    {
+      "family": "coverage",
+      "occupied_by": [
+        "frontier"
+      ],
+      "available": true
+    },
+    {
+      "family": "distribution",
+      "occupied_by": [
+        "intake"
+      ],
+      "available": true
+    },
+    {
+      "family": "ordering",
+      "occupied_by": [
+        "frontier"
+      ],
+      "available": true
+    },
+    {
+      "family": "evidence",
+      "occupied_by": [
+        "append"
+      ],
+      "available": true
+    },
+    {
+      "family": "rollover",
+      "occupied_by": [
+        "append"
+      ],
+      "available": true
+    },
+    {
+      "family": "retention",
+      "occupied_by": [
+        "evidence"
+      ],
+      "available": true
+    },
+    {
+      "family": "persistence",
+      "occupied_by": [
+        "append"
+      ],
+      "available": true
+    },
+    {
+      "family": "lease",
+      "occupied_by": [
+        "pressure"
+      ],
+      "available": true
+    },
+    {
+      "family": "version",
+      "occupied_by": [
+        "publish"
+      ],
+      "available": true
+    },
+    {
+      "family": "rollback",
+      "occupied_by": [
+        "restore"
+      ],
+      "available": true
+    },
+    {
+      "family": "capacity",
+      "occupied_by": [
+        "pressure"
+      ],
+      "available": true
+    },
+    {
+      "family": "failure",
+      "occupied_by": [
+        "append"
+      ],
+      "available": true
+    },
+    {
+      "family": "sampling",
+      "occupied_by": [
+        "overview"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "receipt",
+      "anchor": "gaugebraid/probe.py",
+      "entry": "intake",
+      "distinct_outcome": "原回执与摘要",
+      "mechanism": "identity"
+    },
+    {
+      "id": "sequence",
+      "anchor": "gaugebraid/probe.py",
+      "entry": "intake",
+      "distinct_outcome": "序号冲突后可继续下一单",
+      "mechanism": "sequence"
+    },
+    {
+      "id": "coverage",
+      "anchor": "gaugebraid/windows.py",
+      "entry": "frontier",
+      "distinct_outcome": "保留起点及封线",
+      "mechanism": "coverage"
+    },
+    {
+      "id": "buckets",
+      "anchor": "gaugebraid/histogram.py",
+      "entry": "intake",
+      "distinct_outcome": "公开计数和极值",
+      "mechanism": "distribution"
+    },
+    {
+      "id": "frontier",
+      "anchor": "gaugebraid/probe.py",
+      "entry": "frontier",
+      "distinct_outcome": "拒绝封线之前和太远的拍号",
+      "mechanism": "ordering"
+    },
+    {
+      "id": "frame",
+      "anchor": "gaugebraid/frames.py",
+      "entry": "append",
+      "distinct_outcome": "回执指向原始帧",
+      "mechanism": "evidence"
+    },
+    {
+      "id": "rollover",
+      "anchor": "gaugebraid/journal.py",
+      "entry": "append",
+      "distinct_outcome": "片数与保留帧顺序",
+      "mechanism": "rollover"
+    },
+    {
+      "id": "retention",
+      "anchor": "gaugebraid/segment.py",
+      "entry": "evidence",
+      "distinct_outcome": "尾读长度与连续性",
+      "mechanism": "retention"
+    },
+    {
+      "id": "sync",
+      "anchor": "gaugebraid/segment.py",
+      "entry": "append",
+      "distinct_outcome": "客户端耗时与同步阶段",
+      "mechanism": "persistence"
+    },
+    {
+      "id": "ticket",
+      "anchor": "gaugebraid/station.py",
+      "entry": "pressure",
+      "distinct_outcome": "在途列表和结果代次",
+      "mechanism": "lease"
+    },
+    {
+      "id": "fence",
+      "anchor": "gaugebraid/profile.py",
+      "entry": "publish",
+      "distinct_outcome": "发布冲突和当前策略",
+      "mechanism": "version"
+    },
+    {
+      "id": "restore",
+      "anchor": "gaugebraid/timeline.py",
+      "entry": "restore",
+      "distinct_outcome": "回执和历史策略",
+      "mechanism": "rollback"
+    },
+    {
+      "id": "capacity",
+      "anchor": "gaugebraid/admission.py",
+      "entry": "pressure",
+      "distinct_outcome": "HTTP 429 和活动票据",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "medium",
+      "anchor": "gaugebraid/journal.py",
+      "entry": "append",
+      "distinct_outcome": "介质不可写与回执对照",
+      "mechanism": "failure"
+    },
+    {
+      "id": "identity",
+      "anchor": "gaugebraid/process.py",
+      "entry": "overview",
+      "distinct_outcome": "令牌 PID start_ticks 和系统 I/O",
+      "mechanism": "sampling"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "intake",
+      "description": "批段回执处于已接纳时仍须满足同一内容重试保持计数",
+      "observable_failure": "用原回执与摘要复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "intake",
+      "description": "提交序号处于待接纳时仍须满足序号连续",
+      "observable_failure": "用序号冲突后可继续下一单复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "frontier",
+      "description": "拍窗覆盖处于已封线时仍须满足已淘汰与无数据由保留边界区分",
+      "observable_failure": "用保留起点及封线复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "intake",
+      "description": "操作分布处于打开或封闭时仍须满足按操作及桶上界计数",
+      "observable_failure": "用公开计数和极值复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "frontier",
+      "description": "探针封线处于可推进时仍须满足封线对齐且不倒退",
+      "observable_failure": "用拒绝封线之前和太远的拍号复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "append",
+      "description": "留证帧处于已落证时仍须满足同一接单归属同一代次和帧号",
+      "observable_failure": "用回执指向原始帧复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "append",
+      "description": "介质片段处于轮转时仍须满足保留最近两片",
+      "observable_failure": "用片数与保留帧顺序复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "evidence",
+      "description": "留证尾读处于保留中时仍须满足有界尾读按帧号递增",
+      "observable_failure": "用尾读长度与连续性复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "append",
+      "description": "留证档位处于正在写入时仍须满足留证档位得到同语义原始帧",
+      "observable_failure": "用客户端耗时与同步阶段复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "pressure",
+      "description": "活动接单处于在途时仍须满足接纳时策略在批段生命周期固定",
+      "observable_failure": "用在途列表和结果代次复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "publish",
+      "description": "生效代次处于期望代次冲突时仍须满足过期发布不覆盖较新策略",
+      "observable_failure": "用发布冲突和当前策略复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "restore",
+      "description": "复原处于存在旧配置时仍须满足复原后代次继续递增",
+      "observable_failure": "用回执和历史策略复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "pressure",
+      "description": "接单空间处于满载时仍须满足退出释放额度",
+      "observable_failure": "用HTTP 429 和活动票据复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "append",
+      "description": "介质状态处于写入失败时仍须满足失败批段不合并到拍窗",
+      "observable_failure": "用介质不可写与回执对照复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "overview",
+      "description": "服务进程处于在线时仍须满足原地策略变化继续使用同一启动身份",
+      "observable_failure": "用令牌 PID start_ticks 和系统 I/O复核时发现与承诺不一致"
+    },
+    {
+      "workflow_id": "replay",
+      "description": "新接单推进序号时原回执有效期随之缩短",
+      "observable_failure": "重投已覆盖的回执被当成新的接单"
+    },
+    {
+      "workflow_id": "distribution",
+      "description": "封线可以穿过无样本的窗，空窗与未封窗可同时存在",
+      "observable_failure": "同一缺少分布的响应被解释成已经观察到零个样本"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "1-receipt",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "receipt",
+      "state": "已接纳",
+      "invariant": "同一内容重试保持计数",
+      "observable": "原回执与摘要",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/batches.py"
+      ],
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "1-sequence",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sequence",
+      "state": "待接纳",
+      "invariant": "序号连续",
+      "observable": "序号冲突后可继续下一单",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py"
+      ],
+      "extension_seam_id": "sequence"
+    },
+    {
+      "id": "1-coverage",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "coverage",
+      "state": "已封线",
+      "invariant": "已淘汰与无数据由保留边界区分",
+      "observable": "保留起点及封线",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "frontier",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/windows.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "coverage"
+    },
+    {
+      "id": "1-buckets",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "buckets",
+      "state": "打开或封闭",
+      "invariant": "按操作及桶上界计数",
+      "observable": "公开计数和极值",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "intake",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/histogram.py",
+        "gaugebraid/windows.py"
+      ],
+      "extension_seam_id": "buckets"
+    },
+    {
+      "id": "1-frontier",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frontier",
+      "state": "可推进",
+      "invariant": "封线对齐且不倒退",
+      "observable": "拒绝封线之前和太远的拍号",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "frontier",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/windows.py",
+        "gaugebraid/sample.py"
+      ],
+      "extension_seam_id": "frontier"
+    },
+    {
+      "id": "1-frame",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frame",
+      "state": "已落证",
+      "invariant": "同一接单归属同一代次和帧号",
+      "observable": "回执指向原始帧",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/frames.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/receipt.py"
+      ],
+      "extension_seam_id": "frame"
+    },
+    {
+      "id": "1-rollover",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "rollover",
+      "state": "轮转",
+      "invariant": "保留最近两片",
+      "observable": "片数与保留帧顺序",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "rollover"
+    },
+    {
+      "id": "1-retention",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "retention",
+      "state": "保留中",
+      "invariant": "有界尾读按帧号递增",
+      "observable": "尾读长度与连续性",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "evidence",
+        "append"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "retention"
+    },
+    {
+      "id": "1-sync",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sync",
+      "state": "正在写入",
+      "invariant": "留证档位得到同语义原始帧",
+      "observable": "客户端耗时与同步阶段",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "append",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/profile.py"
+      ],
+      "extension_seam_id": "sync"
+    },
+    {
+      "id": "1-ticket",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "ticket",
+      "state": "在途",
+      "invariant": "接纳时策略在批段生命周期固定",
+      "observable": "在途列表和结果代次",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "pressure",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/station.py",
+        "gaugebraid/admission.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "ticket"
+    },
+    {
+      "id": "1-fence",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "fence",
+      "state": "期望代次冲突",
+      "invariant": "过期发布不覆盖较新策略",
+      "observable": "发布冲突和当前策略",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "publish",
+        "restore"
+      ],
+      "source_anchors": [
+        "gaugebraid/profile.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/admission.py"
+      ],
+      "extension_seam_id": "fence"
+    },
+    {
+      "id": "1-restore",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "restore",
+      "state": "存在旧配置",
+      "invariant": "复原后代次继续递增",
+      "observable": "回执和历史策略",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/timeline.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "restore"
+    },
+    {
+      "id": "1-capacity",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "capacity",
+      "state": "满载",
+      "invariant": "退出释放额度",
+      "observable": "HTTP 429 和活动票据",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "pressure",
+        "overview"
+      ],
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/server.py"
+      ],
+      "extension_seam_id": "capacity"
+    },
+    {
+      "id": "1-medium",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "medium",
+      "state": "写入失败",
+      "invariant": "失败批段不合并到拍窗",
+      "observable": "介质不可写与回执对照",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "append",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "medium"
+    },
+    {
+      "id": "1-identity",
+      "task_type": "功能开发",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "identity",
+      "state": "在线",
+      "invariant": "原地策略变化继续使用同一启动身份",
+      "observable": "令牌 PID start_ticks 和系统 I/O",
+      "primary_mechanism": "export_freeze",
+      "workflow_ids": [
+        "overview",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/process.py",
+        "gaugebraid/station.py",
+        "gaugebraid/bench.py"
+      ],
+      "extension_seam_id": "identity"
+    },
+    {
+      "id": "2-receipt",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "receipt",
+      "state": "已接纳",
+      "invariant": "同一内容重试保持计数",
+      "observable": "原回执与摘要",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/batches.py"
+      ],
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "2-sequence",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sequence",
+      "state": "待接纳",
+      "invariant": "序号连续",
+      "observable": "序号冲突后可继续下一单",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py"
+      ],
+      "extension_seam_id": "sequence"
+    },
+    {
+      "id": "2-coverage",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "coverage",
+      "state": "已封线",
+      "invariant": "已淘汰与无数据由保留边界区分",
+      "observable": "保留起点及封线",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "frontier",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/windows.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "coverage"
+    },
+    {
+      "id": "2-buckets",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "buckets",
+      "state": "打开或封闭",
+      "invariant": "按操作及桶上界计数",
+      "observable": "公开计数和极值",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "intake",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/histogram.py",
+        "gaugebraid/windows.py"
+      ],
+      "extension_seam_id": "buckets"
+    },
+    {
+      "id": "2-frontier",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frontier",
+      "state": "可推进",
+      "invariant": "封线对齐且不倒退",
+      "observable": "拒绝封线之前和太远的拍号",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "frontier",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/windows.py",
+        "gaugebraid/sample.py"
+      ],
+      "extension_seam_id": "frontier"
+    },
+    {
+      "id": "2-frame",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frame",
+      "state": "已落证",
+      "invariant": "同一接单归属同一代次和帧号",
+      "observable": "回执指向原始帧",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/frames.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/receipt.py"
+      ],
+      "extension_seam_id": "frame"
+    },
+    {
+      "id": "2-rollover",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "rollover",
+      "state": "轮转",
+      "invariant": "保留最近两片",
+      "observable": "片数与保留帧顺序",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "rollover"
+    },
+    {
+      "id": "2-retention",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "retention",
+      "state": "保留中",
+      "invariant": "有界尾读按帧号递增",
+      "observable": "尾读长度与连续性",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "evidence",
+        "append"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "retention"
+    },
+    {
+      "id": "2-sync",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sync",
+      "state": "正在写入",
+      "invariant": "留证档位得到同语义原始帧",
+      "observable": "客户端耗时与同步阶段",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "append",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/profile.py"
+      ],
+      "extension_seam_id": "sync"
+    },
+    {
+      "id": "2-ticket",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "ticket",
+      "state": "在途",
+      "invariant": "接纳时策略在批段生命周期固定",
+      "observable": "在途列表和结果代次",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "pressure",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/station.py",
+        "gaugebraid/admission.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "ticket"
+    },
+    {
+      "id": "2-fence",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "fence",
+      "state": "期望代次冲突",
+      "invariant": "过期发布不覆盖较新策略",
+      "observable": "发布冲突和当前策略",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "publish",
+        "restore"
+      ],
+      "source_anchors": [
+        "gaugebraid/profile.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/admission.py"
+      ],
+      "extension_seam_id": "fence"
+    },
+    {
+      "id": "2-restore",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "restore",
+      "state": "存在旧配置",
+      "invariant": "复原后代次继续递增",
+      "observable": "回执和历史策略",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/timeline.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "restore"
+    },
+    {
+      "id": "2-capacity",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "capacity",
+      "state": "满载",
+      "invariant": "退出释放额度",
+      "observable": "HTTP 429 和活动票据",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "pressure",
+        "overview"
+      ],
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/server.py"
+      ],
+      "extension_seam_id": "capacity"
+    },
+    {
+      "id": "2-medium",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "medium",
+      "state": "写入失败",
+      "invariant": "失败批段不合并到拍窗",
+      "observable": "介质不可写与回执对照",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "append",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "medium"
+    },
+    {
+      "id": "2-identity",
+      "task_type": "功能优化",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "identity",
+      "state": "在线",
+      "invariant": "原地策略变化继续使用同一启动身份",
+      "observable": "令牌 PID start_ticks 和系统 I/O",
+      "primary_mechanism": "export_freeze",
+      "workflow_ids": [
+        "overview",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/process.py",
+        "gaugebraid/station.py",
+        "gaugebraid/bench.py"
+      ],
+      "extension_seam_id": "identity"
+    },
+    {
+      "id": "3-receipt",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "receipt",
+      "state": "已接纳",
+      "invariant": "同一内容重试保持计数",
+      "observable": "原回执与摘要",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/batches.py"
+      ],
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "3-sequence",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sequence",
+      "state": "待接纳",
+      "invariant": "序号连续",
+      "observable": "序号冲突后可继续下一单",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py"
+      ],
+      "extension_seam_id": "sequence"
+    },
+    {
+      "id": "3-coverage",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "coverage",
+      "state": "已封线",
+      "invariant": "已淘汰与无数据由保留边界区分",
+      "observable": "保留起点及封线",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "frontier",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/windows.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "coverage"
+    },
+    {
+      "id": "3-buckets",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "buckets",
+      "state": "打开或封闭",
+      "invariant": "按操作及桶上界计数",
+      "observable": "公开计数和极值",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "intake",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/histogram.py",
+        "gaugebraid/windows.py"
+      ],
+      "extension_seam_id": "buckets"
+    },
+    {
+      "id": "3-frontier",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frontier",
+      "state": "可推进",
+      "invariant": "封线对齐且不倒退",
+      "observable": "拒绝封线之前和太远的拍号",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "frontier",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/windows.py",
+        "gaugebraid/sample.py"
+      ],
+      "extension_seam_id": "frontier"
+    },
+    {
+      "id": "3-frame",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frame",
+      "state": "已落证",
+      "invariant": "同一接单归属同一代次和帧号",
+      "observable": "回执指向原始帧",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/frames.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/receipt.py"
+      ],
+      "extension_seam_id": "frame"
+    },
+    {
+      "id": "3-rollover",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "rollover",
+      "state": "轮转",
+      "invariant": "保留最近两片",
+      "observable": "片数与保留帧顺序",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "rollover"
+    },
+    {
+      "id": "3-retention",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "retention",
+      "state": "保留中",
+      "invariant": "有界尾读按帧号递增",
+      "observable": "尾读长度与连续性",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "evidence",
+        "append"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "retention"
+    },
+    {
+      "id": "3-sync",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sync",
+      "state": "正在写入",
+      "invariant": "留证档位得到同语义原始帧",
+      "observable": "客户端耗时与同步阶段",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "append",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/profile.py"
+      ],
+      "extension_seam_id": "sync"
+    },
+    {
+      "id": "3-ticket",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "ticket",
+      "state": "在途",
+      "invariant": "接纳时策略在批段生命周期固定",
+      "observable": "在途列表和结果代次",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "pressure",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/station.py",
+        "gaugebraid/admission.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "ticket"
+    },
+    {
+      "id": "3-fence",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "fence",
+      "state": "期望代次冲突",
+      "invariant": "过期发布不覆盖较新策略",
+      "observable": "发布冲突和当前策略",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "publish",
+        "restore"
+      ],
+      "source_anchors": [
+        "gaugebraid/profile.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/admission.py"
+      ],
+      "extension_seam_id": "fence"
+    },
+    {
+      "id": "3-restore",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "restore",
+      "state": "存在旧配置",
+      "invariant": "复原后代次继续递增",
+      "observable": "回执和历史策略",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/timeline.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "restore"
+    },
+    {
+      "id": "3-capacity",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "capacity",
+      "state": "满载",
+      "invariant": "退出释放额度",
+      "observable": "HTTP 429 和活动票据",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "pressure",
+        "overview"
+      ],
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/server.py"
+      ],
+      "extension_seam_id": "capacity"
+    },
+    {
+      "id": "3-medium",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "medium",
+      "state": "写入失败",
+      "invariant": "失败批段不合并到拍窗",
+      "observable": "介质不可写与回执对照",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "append",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "medium"
+    },
+    {
+      "id": "3-identity",
+      "task_type": "质量保障",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "identity",
+      "state": "在线",
+      "invariant": "原地策略变化继续使用同一启动身份",
+      "observable": "令牌 PID start_ticks 和系统 I/O",
+      "primary_mechanism": "export_freeze",
+      "workflow_ids": [
+        "overview",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/process.py",
+        "gaugebraid/station.py",
+        "gaugebraid/bench.py"
+      ],
+      "extension_seam_id": "identity"
+    },
+    {
+      "id": "4-receipt",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "receipt",
+      "state": "已接纳",
+      "invariant": "同一内容重试保持计数",
+      "observable": "原回执与摘要",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/batches.py"
+      ],
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "4-sequence",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sequence",
+      "state": "待接纳",
+      "invariant": "序号连续",
+      "observable": "序号冲突后可继续下一单",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py"
+      ],
+      "extension_seam_id": "sequence"
+    },
+    {
+      "id": "4-coverage",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "coverage",
+      "state": "已封线",
+      "invariant": "已淘汰与无数据由保留边界区分",
+      "observable": "保留起点及封线",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "frontier",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/windows.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "coverage"
+    },
+    {
+      "id": "4-buckets",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "buckets",
+      "state": "打开或封闭",
+      "invariant": "按操作及桶上界计数",
+      "observable": "公开计数和极值",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "intake",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/histogram.py",
+        "gaugebraid/windows.py"
+      ],
+      "extension_seam_id": "buckets"
+    },
+    {
+      "id": "4-frontier",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frontier",
+      "state": "可推进",
+      "invariant": "封线对齐且不倒退",
+      "observable": "拒绝封线之前和太远的拍号",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "frontier",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/windows.py",
+        "gaugebraid/sample.py"
+      ],
+      "extension_seam_id": "frontier"
+    },
+    {
+      "id": "4-frame",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frame",
+      "state": "已落证",
+      "invariant": "同一接单归属同一代次和帧号",
+      "observable": "回执指向原始帧",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/frames.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/receipt.py"
+      ],
+      "extension_seam_id": "frame"
+    },
+    {
+      "id": "4-rollover",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "rollover",
+      "state": "轮转",
+      "invariant": "保留最近两片",
+      "observable": "片数与保留帧顺序",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "rollover"
+    },
+    {
+      "id": "4-retention",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "retention",
+      "state": "保留中",
+      "invariant": "有界尾读按帧号递增",
+      "observable": "尾读长度与连续性",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "evidence",
+        "append"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "retention"
+    },
+    {
+      "id": "4-sync",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sync",
+      "state": "正在写入",
+      "invariant": "留证档位得到同语义原始帧",
+      "observable": "客户端耗时与同步阶段",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "append",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/profile.py"
+      ],
+      "extension_seam_id": "sync"
+    },
+    {
+      "id": "4-ticket",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "ticket",
+      "state": "在途",
+      "invariant": "接纳时策略在批段生命周期固定",
+      "observable": "在途列表和结果代次",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "pressure",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/station.py",
+        "gaugebraid/admission.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "ticket"
+    },
+    {
+      "id": "4-fence",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "fence",
+      "state": "期望代次冲突",
+      "invariant": "过期发布不覆盖较新策略",
+      "observable": "发布冲突和当前策略",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "publish",
+        "restore"
+      ],
+      "source_anchors": [
+        "gaugebraid/profile.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/admission.py"
+      ],
+      "extension_seam_id": "fence"
+    },
+    {
+      "id": "4-restore",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "restore",
+      "state": "存在旧配置",
+      "invariant": "复原后代次继续递增",
+      "observable": "回执和历史策略",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/timeline.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "restore"
+    },
+    {
+      "id": "4-capacity",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "capacity",
+      "state": "满载",
+      "invariant": "退出释放额度",
+      "observable": "HTTP 429 和活动票据",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "pressure",
+        "overview"
+      ],
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/server.py"
+      ],
+      "extension_seam_id": "capacity"
+    },
+    {
+      "id": "4-medium",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "medium",
+      "state": "写入失败",
+      "invariant": "失败批段不合并到拍窗",
+      "observable": "介质不可写与回执对照",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "append",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "medium"
+    },
+    {
+      "id": "4-identity",
+      "task_type": "问题排查与诊断",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "identity",
+      "state": "在线",
+      "invariant": "原地策略变化继续使用同一启动身份",
+      "observable": "令牌 PID start_ticks 和系统 I/O",
+      "primary_mechanism": "export_freeze",
+      "workflow_ids": [
+        "overview",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/process.py",
+        "gaugebraid/station.py",
+        "gaugebraid/bench.py"
+      ],
+      "extension_seam_id": "identity"
+    },
+    {
+      "id": "5-receipt",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "receipt",
+      "state": "已接纳",
+      "invariant": "同一内容重试保持计数",
+      "observable": "原回执与摘要",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/batches.py"
+      ],
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "5-sequence",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sequence",
+      "state": "待接纳",
+      "invariant": "序号连续",
+      "observable": "序号冲突后可继续下一单",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "intake",
+        "replay"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/receipt.py",
+        "gaugebraid/registry.py"
+      ],
+      "extension_seam_id": "sequence"
+    },
+    {
+      "id": "5-coverage",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "coverage",
+      "state": "已封线",
+      "invariant": "已淘汰与无数据由保留边界区分",
+      "observable": "保留起点及封线",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "frontier",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/windows.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "coverage"
+    },
+    {
+      "id": "5-buckets",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "buckets",
+      "state": "打开或封闭",
+      "invariant": "按操作及桶上界计数",
+      "observable": "公开计数和极值",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "intake",
+        "distribution"
+      ],
+      "source_anchors": [
+        "gaugebraid/histogram.py",
+        "gaugebraid/windows.py"
+      ],
+      "extension_seam_id": "buckets"
+    },
+    {
+      "id": "5-frontier",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frontier",
+      "state": "可推进",
+      "invariant": "封线对齐且不倒退",
+      "observable": "拒绝封线之前和太远的拍号",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "frontier",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/probe.py",
+        "gaugebraid/windows.py",
+        "gaugebraid/sample.py"
+      ],
+      "extension_seam_id": "frontier"
+    },
+    {
+      "id": "5-frame",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "frame",
+      "state": "已落证",
+      "invariant": "同一接单归属同一代次和帧号",
+      "observable": "回执指向原始帧",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/frames.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/receipt.py"
+      ],
+      "extension_seam_id": "frame"
+    },
+    {
+      "id": "5-rollover",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "rollover",
+      "state": "轮转",
+      "invariant": "保留最近两片",
+      "observable": "片数与保留帧顺序",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "append",
+        "evidence"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "rollover"
+    },
+    {
+      "id": "5-retention",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "retention",
+      "state": "保留中",
+      "invariant": "有界尾读按帧号递增",
+      "observable": "尾读长度与连续性",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "evidence",
+        "append"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "retention"
+    },
+    {
+      "id": "5-sync",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "sync",
+      "state": "正在写入",
+      "invariant": "留证档位得到同语义原始帧",
+      "observable": "客户端耗时与同步阶段",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "append",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/segment.py",
+        "gaugebraid/journal.py",
+        "gaugebraid/profile.py"
+      ],
+      "extension_seam_id": "sync"
+    },
+    {
+      "id": "5-ticket",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "ticket",
+      "state": "在途",
+      "invariant": "接纳时策略在批段生命周期固定",
+      "observable": "在途列表和结果代次",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "pressure",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/station.py",
+        "gaugebraid/admission.py",
+        "gaugebraid/probe.py"
+      ],
+      "extension_seam_id": "ticket"
+    },
+    {
+      "id": "5-fence",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "fence",
+      "state": "期望代次冲突",
+      "invariant": "过期发布不覆盖较新策略",
+      "observable": "发布冲突和当前策略",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "publish",
+        "restore"
+      ],
+      "source_anchors": [
+        "gaugebraid/profile.py",
+        "gaugebraid/timeline.py",
+        "gaugebraid/admission.py"
+      ],
+      "extension_seam_id": "fence"
+    },
+    {
+      "id": "5-restore",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "restore",
+      "state": "存在旧配置",
+      "invariant": "复原后代次继续递增",
+      "observable": "回执和历史策略",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/timeline.py",
+        "gaugebraid/routes.py"
+      ],
+      "extension_seam_id": "restore"
+    },
+    {
+      "id": "5-capacity",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "capacity",
+      "state": "满载",
+      "invariant": "退出释放额度",
+      "observable": "HTTP 429 和活动票据",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "pressure",
+        "overview"
+      ],
+      "source_anchors": [
+        "gaugebraid/admission.py",
+        "gaugebraid/server.py"
+      ],
+      "extension_seam_id": "capacity"
+    },
+    {
+      "id": "5-medium",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "medium",
+      "state": "写入失败",
+      "invariant": "失败批段不合并到拍窗",
+      "observable": "介质不可写与回执对照",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "append",
+        "intake"
+      ],
+      "source_anchors": [
+        "gaugebraid/journal.py",
+        "gaugebraid/probe.py",
+        "gaugebraid/segment.py"
+      ],
+      "extension_seam_id": "medium"
+    },
+    {
+      "id": "5-identity",
+      "task_type": "部署运维",
+      "capability_family": "块操作采集与在线留证",
+      "subject": "identity",
+      "state": "在线",
+      "invariant": "原地策略变化继续使用同一启动身份",
+      "observable": "令牌 PID start_ticks 和系统 I/O",
+      "primary_mechanism": "export_freeze",
+      "workflow_ids": [
+        "overview",
+        "publish"
+      ],
+      "source_anchors": [
+        "gaugebraid/process.py",
+        "gaugebraid/station.py",
+        "gaugebraid/bench.py"
+      ],
+      "extension_seam_id": "identity"
+    }
+  ]
+}
