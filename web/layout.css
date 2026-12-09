@@ -30,6 +30,10 @@ form input, form select { display: block; width: 100%; margin-top: .35rem; }
 .notice { min-height: 1.2rem; }
 .notations { padding: .45rem 0 0; margin: .35rem 0 0; border-top: 1px solid var(--line); list-style: none; color: var(--muted); font-size: .78rem; }
 .notations li { padding: .2rem 0; }
+.retention-form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: .9rem 0 .4rem; padding: .8rem; background: var(--base); border: 1px solid var(--line); border-radius: 5px; }
+.retention-form label { flex: 1 1 220px; min-width: 0; }
+.retention-form input { width: 100%; }
+.retention-form .notice { flex-basis: 100%; margin: 0; }
 .table-scroll { margin-top: .75rem; overflow-x: auto; }
 @media (max-width: 760px) {
   .columns { grid-template-columns: minmax(0, 1fr); }

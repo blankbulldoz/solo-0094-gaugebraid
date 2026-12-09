@@ -43,6 +43,11 @@
       </section>
       <section class="bay span">
         <div class="bay-title"><div><h2>留证尾部</h2><p id="medium">等待读取留证片段</p></div><button id="fetch-evidence" type="button">读取留证</button></div>
+        <form id="retention" class="retention-form">
+          <label>实例保留量 KiB<input name="kib" type="number" min="64" max="8192" step="1" required></label>
+          <div class="actions"><button class="primary" type="submit">原地收紧/放宽</button></div>
+          <p id="retention-note" class="notice" role="status"></p>
+        </form>
         <div class="table-scroll"><table><thead><tr><th>帧号</th><th>探针</th><th>批段序号</th><th>接纳代次</th><th>样本数</th></tr></thead><tbody id="evidence"></tbody></table></div>
       </section>
       <section class="bay span">

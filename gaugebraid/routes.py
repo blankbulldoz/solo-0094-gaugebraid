@@ -3,6 +3,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from .assets import load
 from .faults import Rejected, invalid
+from .journal import MAX_RETENTION, MIN_RETENTION
 from .profile import Profile
 from .sample import integer
 
@@ -22,6 +23,12 @@ def query_count(query):
     return integer(int(values[0]), "limit", 1, 16)
 
 
+def frame_number(segment):
+    if not segment.isascii() or not segment.isdigit() or len(segment) > 13:
+        raise invalid("frame_number", "帧号须为正整数")
+    return integer(int(segment), "frame", 1, 2**53 - 1)
+
+
 def route_request(station, method, target, read):
     url = urlsplit(target)
     path = url.path
@@ -34,6 +41,9 @@ def route_request(station, method, target, read):
             return HTTPStatus.OK, station.snapshot(), None
         if path == f"{PREFIX}/evidence":
             return HTTPStatus.OK, station.journal.tail(query_count(url.query)), None
+        if path.startswith(f"{PREFIX}/evidence/frames/"):
+            frame = frame_number(path[len(f"{PREFIX}/evidence/frames/"):])
+            return HTTPStatus.OK, station.journal.read_frame(frame), None
         if path == f"{PREFIX}/medium":
             return HTTPStatus.OK, station.journal.metrics(), None
     if method == "POST" and path in (f"{PREFIX}/publish", f"{PREFIX}/restore"):
@@ -41,6 +51,12 @@ def route_request(station, method, target, read):
         body = fields(read(), ("expected", "profile") if publish else ("expected",))
         expected = integer(body["expected"], "expected", 1, 2**53 - 1)
         result = station.admission.adjust(expected, Profile.decode(body["profile"]) if publish else None)
+        return HTTPStatus.OK, result, None
+    if method == "POST" and path == f"{PREFIX}/medium/retention":
+        body = fields(read(), ("expected", "kib"))
+        expected = integer(body["expected"], "expected", 0, 2**53 - 1)
+        kib = integer(body["kib"], "kib", MIN_RETENTION // 1024, MAX_RETENTION // 1024)
+        result = station.journal.resize(expected, kib * 1024)
         return HTTPStatus.OK, result, None
     base = f"{PREFIX}/probes/"
     if path.startswith(base):

@@ -1,12 +1,15 @@
 from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 from tempfile import TemporaryDirectory
 from subprocess import PIPE, Popen, TimeoutExpired
 from sys import executable
 from time import monotonic, sleep
 
+from .batches import Batch, json_bytes
 from .bench import drive
 from .client import Client
 from .demo import batch
+from .frames import encode_frame
 
 
 def expect(client, path, status, data=None, *, raw=False):
@@ -119,13 +122,138 @@ def workbench(client):
     return {"client": "HTML workbench", "empty_probe": spot["probe"]}
 
 
+def frame_digest(payload):
+    decoded = Batch.decode(payload)
+    return decoded.digest, len(encode_frame(1, "bench-y", decoded, 1))
+
+
+def retention(client):
+    route = "/probes/bench-y/batches"
+    limit = 80 * 1024
+    # 先核对这批样本的单个完整留证帧确实能放进 80 KiB（帧为 NDJSON 单行，含行尾）。
+    _digest, wire_size = frame_digest(batch(1, 512))
+    require(wire_size <= limit, f"单帧 {wire_size} 字节已超过 80 KiB，无法收紧")
+
+    medium_before = client.get("/medium")
+    require(medium_before["retention_revision"] == 0 and medium_before["bytes_written"] == 0, "新实例保留量代次初始值有误")
+
+    # 阶段一：默认单片限额下连续 24 个 512 样本批段，直至发生轮转。
+    rotated = False
+    for seq in range(1, 25):
+        expect(client, route, 201, batch(seq, 512, noise=seq))
+        medium = client.get("/medium")
+        rotated = rotated or medium["segments"] == 2
+        require(medium["bytes_retained"] <= medium["retention_budget"], "默认限额下实际占用越界")
+    medium = client.get("/medium")
+    require(rotated and medium["segments"] == 2, "24 批未触发轮转或片段数异常")
+    require(medium["frames_evicted"] > 0, "旧片已删但未标记轮出帧")
+    written_phase_one = medium["bytes_written"]
+
+    # 持续接单期间把实例保留量原地收紧到 80 KiB。
+    tightened = client.retention(80)[1]
+    require(tightened["retention_budget"] == limit and tightened["retention_revision"] == 1, "收紧未生效")
+    require(tightened["bytes_retained"] <= limit, "收紧完成后实际占用仍超过 80 KiB")
+    require(tightened["segments"] <= 2, "收紧后保留片段数异常")
+    # 压缩按整帧进行：保留边界内帧号连续且每帧完整，边界外明确不可读。
+    if tightened["first_retained_frame"] is not None:
+        marks = list(range(tightened["first_retained_frame"], tightened["frames_written"] + 1))
+        for mark in marks:
+            status, row, _ = client.frame(mark)
+            require(status == 200 and len(row["samples"]) == 512, f"收紧后保留帧 #{mark} 不完整")
+        if tightened["first_retained_frame"] > 1:
+            status_gone, body_gone, _ = client.frame(tightened["first_retained_frame"] - 1)
+            require(status_gone == 410 and body_gone["error"] == "frame_evicted", "压缩轮出的帧未明确不可读")
+    # 累计写入量单独记录，不能因收紧而回退。
+    require(tightened["bytes_written"] == written_phase_one, "收紧动作改动了累计写入量")
+    expect(client, "/medium/retention", 409, {"expected": 0, "kib": 80})
+    expect(client, "/medium/retention", 400, {"expected": 1, "kib": 63})
+    expect(client, "/medium/retention", 400, {"expected": 1, "kib": 8193})
+    same = client.retention(80)[1]
+    require(same["retention_revision"] == 1, "相同保留量重投生成了新代次")
+
+    # 阶段二：同工况再连续 24 次接单，每次完成时卷中留证片逻辑长度合计不得超过 80 KiB。
+    overflow = []
+    for seq in range(25, 49):
+        expect(client, route, 201, batch(seq, 512, noise=seq))
+        medium = client.get("/medium")
+        if medium["bytes_retained"] > limit:
+            overflow.append((seq, medium["bytes_retained"]))
+        # 用可读帧行（含换行）的逻辑长度独立复核卷上合计。
+        tail = client.get("/evidence?limit=16")
+        logical = sum(len(json_bytes(row)) + 1 for row in tail["frames"])
+        if logical > limit or logical != medium["bytes_retained"]:
+            overflow.append((seq, logical, medium["bytes_retained"]))
+    require(not overflow, f"收紧后接单期间占用越界或统计不符: {overflow}")
+
+    medium = client.get("/medium")
+    require(medium["bytes_written"] > written_phase_one, "累计写入量未随接单继续增长")
+    require(medium["bytes_written"] >= 48 * wire_size, "累计写入量少于全部已写帧")
+
+    # 仍能读出最新一条完整帧，并与回执逐项核对。
+    latest_receipt = client.get("/probes/bench-y")["last"]
+    status, frame, _ = client.frame(latest_receipt["evidence_frame"])
+    require(status == 200, "最新留证帧不可读")
+    require(frame["frame"] == latest_receipt["evidence_frame"] and frame["sequence"] == latest_receipt["sequence"],
+            "最新帧与回执帧号或序号不一致")
+    require(frame["probe"] == "bench-y" and len(frame["samples"]) == latest_receipt["samples"], "最新帧内容不完整")
+    require(sha256(json_bytes(frame["samples"])).hexdigest() == latest_receipt["digest"], "最新帧摘要与回执不符")
+
+    # 已有读者在收紧期间遇到被回收的证据：完整可读，或明确得到不可读结论。
+    gone = medium["frames_evicted"]
+    require(gone >= 1, "收紧后没有任何帧被回收")
+    status_gone, body_gone, _ = client.frame(gone)
+    require(status_gone == 410 and body_gone["error"] == "frame_evicted", "已回收帧未明确告知不可读")
+    status_unknown, body_unknown, _ = client.frame(medium["frames_written"] + 1)
+    require(status_unknown == 404 and body_unknown["error"] == "frame_unknown", "不存在的帧号应答有误")
+    status_first, first, _ = client.frame(medium["first_retained_frame"])
+    require(status_first == 200 and first["frame"] == medium["first_retained_frame"], "保留边界内的帧应完整可读")
+
+    # 在线先收紧再放宽，期间继续接单；已轮出的帧不能重新出现，直方图与正式接单连续。
+    before_window = client.get("/probes/bench-y")
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        traffic = pool.submit(drive, client, ("bench-y",), 12, 512)
+        deadline = monotonic() + 5
+        observed = False
+        while not traffic.done() and monotonic() < deadline:
+            if client.get("/live")["active"]:
+                observed = True
+                break
+            sleep(.001)
+        tight = client.retention(64)[1]
+        require(tight["retention_budget"] == 64 * 1024 and tight["bytes_retained"] <= 64 * 1024, "在线收紧未即时裁剪")
+        wide = client.retention(128)[1]
+        require(wide["retention_budget"] == 128 * 1024 and wide["retention_revision"] == 3, "在线放宽未生效")
+        result = traffic.result()
+    require(observed, "未观察到保留量调整与在途接单重叠")
+    require(result["status"] == {201: 12}, "保留量调整窗口内接单中断")
+    medium = client.get("/medium")
+    status_after, _body, _ = client.frame(gone)
+    require(status_after == 410, "放宽后已轮出的帧重新出现")
+    after_window = client.get("/probes/bench-y")
+    require(after_window["last"]["sequence"] == before_window["last"]["sequence"] + 12, "正式接单位置不连续")
+    before_counts = sum(dist["samples"] for win in before_window["windows"] for dist in win["operations"].values())
+    after_counts = sum(dist["samples"] for win in after_window["windows"] for dist in win["operations"].values())
+    require(after_counts == before_counts + 12 * 512, "直方图样本量不连续")
+    # 放宽只允许后续新帧占用更多空间，旧帧不可复活。
+    require(medium["frames_evicted"] >= gone, "放宽后帧保留边界异常倒退")
+    return {"frame_bytes": wire_size, "rotated_before_tighten": rotated,
+            "tight_medium": tightened, "final_medium": medium,
+            "latest_frame": frame["frame"], "evicted_frame": gone, "traffic": result}
+
+
 CHECKS = {"intake": intake, "windows": windows, "evidence": evidence,
-          "online": online, "pressure": pressure, "workbench": workbench}
+          "online": online, "pressure": pressure, "workbench": workbench,
+          "retention": retention}
 
 
 def run_local(name):
+    # 留证收紧演练走默认 128 KiB 单片限额（默认保留总量 256 KiB），
+    # 收紧到 80 KiB 时同时覆盖活动片按帧边界原地压缩；
+    # 其余工作流沿用 64 KiB 限额，以便少量批段即可观察轮转。
+    segment_kib = 128 if name == "retention" else 64
     with TemporaryDirectory(prefix="gaugebraid-workflow-") as temp, Popen(
-            [executable, "-m", "gaugebraid", "--port", "0", "--data", temp, "--segment-kib", "64"],
+            [executable, "-m", "gaugebraid", "--port", "0", "--data", temp,
+             "--segment-kib", str(segment_kib)],
             stdout=PIPE, text=True) as server:
         try:
             address = server.stdout.readline().strip().removeprefix("脉栅 HTTP ")

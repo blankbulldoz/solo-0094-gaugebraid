@@ -6,10 +6,10 @@ from .registry import Registry
 
 
 class Station:
-    def __init__(self, profile, root, ceiling):
+    def __init__(self, profile, root, sheet_size, budget=None):
         self.registry = Registry()
         self.admission = Admission(profile)
-        self.journal = Journal(root, ceiling)
+        self.journal = Journal(root, sheet_size, budget)
         self.process = Process()
 
     def accept(self, name, payload):

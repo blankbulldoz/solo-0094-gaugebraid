@@ -34,3 +34,11 @@ class Client:
         expected = self.get("/live")["edition"]["revision"]
         return self.exchange("/publish", {"expected": expected,
                                           "profile": {"mode": mode, "max_inflight": inflight, "max_samples": size}})
+
+    def retention(self, kib, expected=None):
+        if expected is None:
+            expected = self.get("/medium")["retention_revision"]
+        return self.exchange("/medium/retention", {"expected": expected, "kib": kib})
+
+    def frame(self, number):
+        return self.exchange(f"/evidence/frames/{number}")
