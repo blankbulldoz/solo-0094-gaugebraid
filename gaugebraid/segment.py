@@ -1,6 +1,9 @@
 import os
 
-SYNC_STRIDE = 512
+# Forensic mode syncs in 2 KiB slices: a 512-sample frame (about 32 KiB) is
+# flushed roughly every sixteenth slice, so a bulk frame still pays its way to
+# the medium in stages while leaving room for another probe's accepted batch.
+SYNC_STRIDE = 2048
 
 
 def append_frame(path, content, mode):

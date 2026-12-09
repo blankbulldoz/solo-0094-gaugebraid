@@ -12,19 +12,25 @@ class Probe:
         self.windows = Windows()
         self.lock = Lock()
 
-    def submit(self, batch, ticket, journal):
+    def submit(self, batch, admission, journal):
+        # The probe lock spans the whole acceptance, so retries that arrive
+        # while an identical batch is still being written queue behind it and
+        # then read the committed receipt. They never reserve admission quota:
+        # only a fresh, still-unconfirmed sequence is a distinct intake, and
+        # conflicts are decided before taking a ticket as well.
         with self.lock:
             replay = previous_if_repeated(self.last, batch)
             if replay is not None:
                 return replay
-            edition = ticket.edition
-            if len(batch.samples) > edition.profile.max_samples:
-                raise conflict("profile_batch_limit", "批段超过接纳时的单批上限")
-            self.windows.preflight(batch.samples)
-            marker = journal.append(self.name, batch, edition)
-            self.windows.merge(batch.samples)
-            self.last = Receipt(batch.sequence, batch.digest, len(batch.samples), edition.revision, marker)
-            return self.last.view()
+            with admission.take(self.name, batch) as ticket:
+                edition = ticket.edition
+                if len(batch.samples) > edition.profile.max_samples:
+                    raise conflict("profile_batch_limit", "批段超过接纳时的单批上限")
+                self.windows.preflight(batch.samples)
+                marker = journal.append(self.name, batch, edition)
+                self.windows.merge(batch.samples)
+                self.last = Receipt(batch.sequence, batch.digest, len(batch.samples), edition.revision, marker)
+                return self.last.view()
 
     def advance(self, value):
         with self.lock:

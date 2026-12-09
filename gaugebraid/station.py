@@ -15,8 +15,7 @@ class Station:
     def accept(self, name, payload):
         probe = self.registry.find(name)
         batch = Batch.decode(payload)
-        with self.admission.take(name, batch) as ticket:
-            return probe.submit(batch, ticket, self.journal)
+        return probe.submit(batch, self.admission, self.journal)
 
     def snapshot(self):
         return {"process": self.process.read(), "probes": self.registry.names(),
