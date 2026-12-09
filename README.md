@@ -39,6 +39,7 @@ docker run --rm --name gaugebraid-lab -p 127.0.0.1:8734:8734 gaugebraid:local
 | `POST /probes/{probe}/frontier` | `{"frontier":64}`，关闭 64 拍之前的窗口 |
 | `GET /medium` | 滚动留证字节数、帧数、片数及单片上限 |
 | `GET /evidence?limit=8` | 保留的原始帧尾部。`limit` 可取 1–16，按帧号递增 |
+| `POST /probes/{probe}/handoff` | `{"sequence":9,"samples":[...]}`，只读核对旧批段是否已接纳，并给出 `next_sequence` |
 | `POST /publish` | `{"expected":1,"profile":{"mode":"quiet","max_inflight":6,"max_samples":512}}` |
 | `POST /restore` | `{"expected":2}`，以新代次复原上一份配置 |
 
@@ -54,6 +55,20 @@ curl --fail-with-body -sS http://127.0.0.1:8734/pulse/v1/probes/bench-x/batches 
 
 档位 `quiet` 只聚合，`bundle` 写入并同步完整原始批段，`forensic` 细化大批段的同步粒度。两个留证档位产生同语义的 NDJSON 帧。每片不拆分批段，保留最近两片，轮转期间创建新片时最多短暂占用第三片空间。若当前片写入遇到介质错误，接收端可以发布 `quiet` 继续聚合，进程生命周期内会保守禁用写证。业务拒绝可按 `error` 字段识别；断线后先读探针回执再判断下一序号。留证帧号和探针序号分别独立，关闭留证不会推进帧号。
 
+### 交接核验
+
+探针掉线重连后，本机游标可能已越过那笔尚未确认的旧批段，而 `/probes/{probe}` 只保留最新回执。`POST /probes/{probe}/handoff` 用探针、旧序号和原始批段内容做只读判定，不接纳、不留证、不改拍窗或游标：
+
+| `verdict` | `basis` | 含义 |
+| --- | --- | --- |
+| `accepted` | `receipt` | 该序号即最新回执，内容一致 |
+| `accepted` | `retained_frame` | 旧序号，原始留证帧仍在保留片内且内容一致 |
+| `conflict` | `receipt_conflict` / `retained_conflict` | 同序号但内容不同 |
+| `awaited` | `awaited` / `ahead` | 未接纳；`awaited` 正是下一序号，`ahead` 为跳序 |
+| `unknown` | `frame_rotated` / `no_raw_frame` / `out_of_scope` / `frame_unreadable` / `not_observed` | 无原始字节可再比对 |
+
+`accepted` 为三态：`true` 已接纳且内容一致，`false` 已接纳但内容不同或尚未接纳，`null` 无从判定。`sequence_accepted` 说明该序号是否已被本机游标越过；`next_sequence` 给出下一笔起点。`unknown` 时 `evidence` 仍报告可知范围：`retained_frames`（可读帧号区间）、`known_sequences`（该探针已知序号区间）、`frames_written`、`segments` 与 `writable`。可用 `python3 -m gaugebraid.operator verify cover` 复测 bundle、轮出后和 `quiet` 三种工况；每种工况在另一来源持续投递时做 30 次核验，客户端 p95 须不超过 80 ms。
+
 ## 工作流验证
 
 ```sh
@@ -61,4 +76,4 @@ python3 -m compileall -q gaugebraid
 python3 -m gaugebraid.operator verify all
 ```
 
-生产工作流检查使用隔离临时路径和真实 HTTP 请求，涵盖工作台、批段重投、封线、留证轮转、同进程策略切换及接纳饱和。自动化测试留待后续。
+生产工作流检查使用隔离临时路径和真实 HTTP 请求，涵盖工作台、批段重投、封线、留证轮转、交接核验、同进程策略切换及接纳饱和。另可用 `python3 -m gaugebraid.operator drive --probes bench-x --batches 40 --samples 512` 在已运行实例上连续投递，再用工作台「交接核验」或同一入口复核。演练前后用 `/live` 的 `process.instance`、`pid` 与 `linux.start_ticks` 对齐同一实例。自动化测试留待后续。

@@ -49,6 +49,10 @@
     {
       "workflow_id": "overview",
       "command": "python3 -m gaugebraid.operator verify workbench"
+    },
+    {
+      "workflow_id": "handoff",
+      "command": "python3 -m gaugebraid.operator verify cover"
     }
   ]
 }

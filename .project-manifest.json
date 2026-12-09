@@ -80,9 +80,10 @@
     {
       "id": "operator",
       "name": "演练入口",
-      "responsibility": "构造可重复样本并从真实客户端核对",
+      "responsibility": "构造可重复样本并从真实客户端核对，包含只读交接核验演练",
       "paths": [
         "gaugebraid/operator.py",
+        "gaugebraid/handoff.py",
         "gaugebraid/bench.py",
         "gaugebraid/client.py",
         "gaugebraid/demo.py",
@@ -321,6 +322,26 @@
         "process",
         "admission",
         "console",
+        "operator"
+      ]
+    },
+    {
+      "id": "handoff",
+      "name": "交接核验",
+      "entry": "POST /probes/{probe}/handoff",
+      "success": "凭探针、旧序号和原始批段内容判定已接纳并给出下一序号",
+      "failure": "留证轮出或 quiet 未留原始帧时明确不可判定及可知范围",
+      "verification": "python3 -m gaugebraid.operator verify cover",
+      "steps": [
+        "解析请求、路由并映射状态",
+        "串行核对序号和更新接单回执",
+        "编码留证帧、同步轮转并读取尾部",
+        "构造可重复样本并从真实客户端核对"
+      ],
+      "module_ids": [
+        "http",
+        "probes",
+        "journal",
         "operator"
       ]
     }

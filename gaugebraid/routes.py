@@ -51,6 +51,8 @@ def route_request(station, method, target, read):
         if method == "POST" and action == "frontier":
             result = station.registry.find(probe).advance(fields(read(), ("frontier",))["frontier"])
             return HTTPStatus.OK, result, None
+        if method == "POST" and action == "handoff":
+            return HTTPStatus.OK, station.handoff(probe, read()), None
         if method == "GET" and not action:
             return HTTPStatus.OK, station.registry.find(probe).read(), None
     raise Rejected(HTTPStatus.NOT_FOUND, "unknown_route", "没有该操作入口")

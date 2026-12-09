@@ -7,6 +7,7 @@ from time import monotonic, sleep
 from .bench import drive
 from .client import Client
 from .demo import batch
+from .handoff import handoff
 
 
 def expect(client, path, status, data=None, *, raw=False):
@@ -111,7 +112,7 @@ def pressure(client):
 def workbench(client):
     page = expect(client, "/", 200, raw=True)
     require("在线观测".encode() in page, "工作台缺少主界面")
-    for file in ("theme.css", "layout.css", "workbench.js", "http.js", "plot.js", "overview.js", "operations.js", "evidence.js"):
+    for file in ("theme.css", "layout.css", "workbench.js", "http.js", "plot.js", "overview.js", "operations.js", "evidence.js", "handoff.js"):
         require(expect(client, f"/panel/{file}", 200, raw=True), f"工作台资源为空: {file}")
     spot = client.get("/probes/bench-x")
     require(not spot["windows"] and spot["last"] is None, "空拍窗出现虚构样本")
@@ -119,13 +120,24 @@ def workbench(client):
     return {"client": "HTML workbench", "empty_probe": spot["probe"]}
 
 
+def cover(client):
+    """Agent-side handoff checks: bundle, rotated and quiet cases under live traffic."""
+    return handoff(client)
+
+
 CHECKS = {"intake": intake, "windows": windows, "evidence": evidence,
-          "online": online, "pressure": pressure, "workbench": workbench}
+          "online": online, "pressure": pressure, "workbench": workbench,
+          "cover": cover}
+# The handoff check keeps 512-sample frames in two rotating segments, so it
+# needs the default 128 KiB budget; the rotation check needs tight segments.
+BUDGETS = {"cover": 128}
 
 
-def run_local(name):
+def run_local(name, *, segment_kib=None):
+    segment_kib = segment_kib or BUDGETS.get(name, 64)
     with TemporaryDirectory(prefix="gaugebraid-workflow-") as temp, Popen(
-            [executable, "-m", "gaugebraid", "--port", "0", "--data", temp, "--segment-kib", "64"],
+            [executable, "-m", "gaugebraid", "--port", "0", "--data", temp,
+             "--segment-kib", str(segment_kib)],
             stdout=PIPE, text=True) as server:
         try:
             address = server.stdout.readline().strip().removeprefix("脉栅 HTTP ")

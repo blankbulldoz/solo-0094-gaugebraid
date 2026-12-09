@@ -18,6 +18,11 @@ class Station:
         with self.admission.take(name, batch) as ticket:
             return probe.submit(batch, ticket, self.journal)
 
+    def handoff(self, name, payload):
+        probe = self.registry.find(name)
+        batch = Batch.decode(payload)
+        return probe.handoff(batch, self.journal)
+
     def snapshot(self):
         return {"process": self.process.read(), "probes": self.registry.names(),
                 **self.admission.inspect()}

@@ -46,6 +46,16 @@
         <div class="table-scroll"><table><thead><tr><th>帧号</th><th>探针</th><th>批段序号</th><th>接纳代次</th><th>样本数</th></tr></thead><tbody id="evidence"></tbody></table></div>
       </section>
       <section class="bay span">
+        <div class="bay-title"><div><h2>交接核验</h2><p>断线重连后核对旧批段是否已接纳；只读，不推进游标</p></div></div>
+        <form id="handoff">
+          <div class="form-pair"><label>探针<input name="probe" required value="bench-x"></label><label>批段序号<input name="sequence" type="number" min="1" required></label></div>
+          <label>原始批段样本 JSON<input name="samples" required placeholder='[{"tick":0,"operation":"read","micros":83}]'></label>
+          <div class="actions"><button class="primary" type="submit">核验旧批段</button></div>
+        </form>
+        <p id="handoff-note" class="notice" role="status"></p>
+        <div class="table-scroll"><table><thead><tr><th>结论</th><th>依据</th><th>下一序号</th><th>原始帧</th><th>已知范围</th></tr></thead><tbody id="handoff-result"></tbody></table></div>
+      </section>
+      <section class="bay span">
         <div class="bay-title"><div><h2>在途批段</h2><p>按接纳时的策略代次列出</p></div></div>
         <div class="table-scroll"><table><thead><tr><th>探针</th><th>批段序号</th><th>接纳代次</th><th>已在途</th></tr></thead><tbody id="active"></tbody></table></div>
       </section>

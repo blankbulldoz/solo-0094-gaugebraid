@@ -11,6 +11,7 @@ def main():
     commands = cli.add_subparsers(dest="command", required=True)
     verify = commands.add_parser("verify", help="在干净临时目录启动实例并检查公开工作流")
     verify.add_argument("workflow", choices=(*CHECKS, "all"))
+    verify.add_argument("--segment-kib", default=None, type=int)
     run = commands.add_parser("drive", help="按探针持续投递确定性样本并统计接纳结果")
     run.add_argument("--origin", default="http://127.0.0.1:8734")
     run.add_argument("--probes", default="rill-a,rill-b,rill-c")
@@ -19,7 +20,7 @@ def main():
     options = cli.parse_args()
     if options.command == "verify":
         names = CHECKS if options.workflow == "all" else (options.workflow,)
-        result = {name: run_local(name) for name in names}
+        result = {name: run_local(name, segment_kib=options.segment_kib) for name in names}
     else:
         probes = options.probes.split(",")
         if len(set(probes)) != len(probes) or not 1 <= len(probes) <= 8:
