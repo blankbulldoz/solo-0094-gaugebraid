@@ -3,6 +3,7 @@ import {drawLive} from './overview.js';
 import {drawWindow, drawWindows} from './plot.js';
 import {attachOperations, showProfile} from './operations.js';
 import {refreshMedium, refreshEvidence} from './evidence.js';
+import {draw as drawObservation} from './observation.js';
 
 let windows;
 let selectionVersion = 0;
@@ -31,7 +32,7 @@ async function refresh() {
     drawLive(state);
     showProfile(state.edition, state.history.length > 1);
     connection();
-    await Promise.all([probeView(), refreshMedium()]);
+    await Promise.all([probeView(), refreshMedium(), drawObservation()]);
   } catch (error) {
     connection(error);
   } finally {

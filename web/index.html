@@ -42,6 +42,22 @@
         <ul id="recent-editions" class="notations" aria-label="最近策略变更"></ul>
       </section>
       <section class="bay span">
+        <div class="bay-title"><div><h2>在线对照</h2><p id="observation-summary">对正式接纳的批段按候选档位单独写证，不影响接单与正式留证</p></div></div>
+        <form id="observation-form">
+          <div class="form-pair">
+            <label>候选档位<select name="candidate_mode"><option value="forensic">分段留证</option><option value="bundle">合批留证</option></select></label>
+            <label>候选介质预算 KiB<input name="budget_kib" type="number" min="64" max="65536" value="16384" required></label>
+          </div>
+          <div class="actions">
+            <button class="primary" type="submit" id="observation-start">开启对照</button>
+            <button type="button" id="observation-finish">关闭并等齐</button>
+            <button type="button" id="observation-cancel">中途取消</button>
+          </div>
+        </form>
+        <p id="observation-note" class="notice" role="status"></p>
+        <div class="table-scroll"><table><thead><tr><th>探针</th><th>进入对照</th><th>候选完成</th><th>原始样本量</th><th>未获得候选结果范围</th></tr></thead><tbody id="observation-ledgers"></tbody></table></div>
+      </section>
+      <section class="bay span">
         <div class="bay-title"><div><h2>留证尾部</h2><p id="medium">等待读取留证片段</p></div><button id="fetch-evidence" type="button">读取留证</button></div>
         <div class="table-scroll"><table><thead><tr><th>帧号</th><th>探针</th><th>批段序号</th><th>接纳代次</th><th>样本数</th></tr></thead><tbody id="evidence"></tbody></table></div>
       </section>

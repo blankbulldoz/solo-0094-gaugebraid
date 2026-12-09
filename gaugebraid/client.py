@@ -11,13 +11,13 @@ class Client:
     def __init__(self, origin):
         self.origin = origin.rstrip("/")
 
-    def exchange(self, path, data=None, *, raw=False):
+    def exchange(self, path, data=None, *, raw=False, timeout=5):
         request = Request(f"{self.origin}{path if raw else PREFIX + path}",
                           data=None if data is None else json_bytes(data),
                           headers={"Content-Type": "application/json"} if data is not None else {})
         started = monotonic()
         try:
-            response = urlopen(request, timeout=5)
+            response = urlopen(request, timeout=timeout)
         except HTTPError as error:
             response = error
         with response:

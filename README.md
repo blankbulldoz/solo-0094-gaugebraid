@@ -41,6 +41,10 @@ docker run --rm --name gaugebraid-lab -p 127.0.0.1:8734:8734 gaugebraid:local
 | `GET /evidence?limit=8` | 保留的原始帧尾部。`limit` 可取 1–16，按帧号递增 |
 | `POST /publish` | `{"expected":1,"profile":{"mode":"quiet","max_inflight":6,"max_samples":512}}` |
 | `POST /restore` | `{"expected":2}`，以新代次复原上一份配置 |
+| `POST /observation/start` | `{"candidate_mode":"forensic","budget_kib":16384}`，开启在线对照，候选档位只写独立目录 |
+| `POST /observation/stop` | `{"mode":"finish"}` 等齐已入队写证后关闭；`{"mode":"cancel"}` 中途取消，未写部分计入缺口 |
+| `GET /observation?session=1` | 对照台账：每探针进入数、完成数、原始样本量、候选帧与正式帧挂接、缺口区间 |
+| `GET /observation/evidence?session=1&limit=8` | 读回候选介质上的原始 NDJSON 帧 |
 
 首个批段示例：
 
@@ -54,6 +58,18 @@ curl --fail-with-body -sS http://127.0.0.1:8734/pulse/v1/probes/bench-x/batches 
 
 档位 `quiet` 只聚合，`bundle` 写入并同步完整原始批段，`forensic` 细化大批段的同步粒度。两个留证档位产生同语义的 NDJSON 帧。每片不拆分批段，保留最近两片，轮转期间创建新片时最多短暂占用第三片空间。若当前片写入遇到介质错误，接收端可以发布 `quiet` 继续聚合，进程生命周期内会保守禁用写证。业务拒绝可按 `error` 字段识别；断线后先读探针回执再判断下一序号。留证帧号和探针序号分别独立，关闭留证不会推进帧号。
 
+## 在线对照
+
+值班员考虑切换留证档位时，可以在不动正式策略的前提下开启一次在线对照：正式路径仍按当前档位接单和留证，对照侧把**实际接纳成功**的批段按候选档位（如 `forensic`）写入进程数据目录下独立的 `observation/` 子目录。对照有自己的帧号、片段、预算和台账，不推进正式帧号，也不改变回执、拍窗分布、接纳额度和 `/medium` 统计；候选写证由场次专属线程执行，正式接单线程只入队，客户端延迟不承担候选介质的同步开销。确认重投不进入对照。
+
+- `POST /observation/start` 开启场次，同一时间只允许一个进行中的场次，重复开启返回 409。
+- `POST /observation/stop` 支持两种关闭：`finish` 等齐已入队的候选写证，全部逐笔完成；`cancel` 中途取消，队列中尚未写证的批段立即计入缺口。
+- 候选介质达到预算或写入失败后场次进入停写状态，正式接单继续全数成功；台账按探针给出 `attempted`、`completed`、`original_samples` 以及 `missing_ranges`（连续闭区间），取消或介质满时仍能逐笔核对未获得候选结果的范围，每个候选帧都挂接同批的正式 `evidence_frame` 与摘要。
+- `GET /observation/evidence` 可直接读回候选 NDJSON 帧，与同批正式留证按摘要和样本量核对。
+- 工作台「在线对照」面板可在线开启、等齐关闭或中途取消，并实时显示每探针的完成与缺口范围。
+
+`python3 -m gaugebraid.operator verify shadow` 在同一服务进程内演练：开启对照三路各 36 批 512 样本、关闭观测同输入复测、观测中途取消、候选介质满四种情形，并核对正式接单全数成功、客户端 p95 不超过 150 ms、正式留证只反映实际接纳的批段。
+
 ## 工作流验证
 
 ```sh
@@ -61,4 +77,4 @@ python3 -m compileall -q gaugebraid
 python3 -m gaugebraid.operator verify all
 ```
 
-生产工作流检查使用隔离临时路径和真实 HTTP 请求，涵盖工作台、批段重投、封线、留证轮转、同进程策略切换及接纳饱和。自动化测试留待后续。
+生产工作流检查使用隔离临时路径和真实 HTTP 请求，涵盖工作台、批段重投、封线、留证轮转、同进程策略切换、接纳饱和及在线对照（开启/关闭复测/中途取消/候选介质满）。自动化测试留待后续。

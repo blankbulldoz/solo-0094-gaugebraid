@@ -6,7 +6,7 @@ from threading import Barrier
 from .demo import batch
 
 
-def drive(client, probes, iterations, size):
+def drive(client, probes, iterations, size, *, keep_rows=False):
     """Run one continuous producer per probe and keep client-side measurements."""
     ready = Barrier(len(probes))
 
@@ -21,8 +21,12 @@ def drive(client, probes, iterations, size):
         runs = list(pool.map(producer, probes))
     observations = [row for run in runs for row in run]
     durations = sorted(row[2] for row in observations)
-    return {"status": dict(Counter(row[0] for row in observations)),
-            "revisions": dict(Counter(row[1]["revision"] for row in observations if row[0] == 201)),
-            "p95_ms": round(durations[ceil(len(durations) * .95) - 1], 3),
-            "worst_ms": round(max(durations), 3),
-            "accepted_samples": sum(row[1]["samples"] for row in observations if row[0] == 201)}
+    result = {"status": dict(Counter(row[0] for row in observations)),
+              "revisions": dict(Counter(row[1]["revision"] for row in observations if row[0] == 201)),
+              "p95_ms": round(durations[ceil(len(durations) * .95) - 1], 3),
+              "worst_ms": round(max(durations), 3),
+              "accepted_samples": sum(row[1]["samples"] for row in observations if row[0] == 201)}
+    if keep_rows:
+        result["rows"] = [{"probe": probe, "status": status, "receipt": payload, "elapsed_ms": round(elapsed, 3)}
+                          for probe, run in zip(probes, runs) for status, payload, elapsed in run]
+    return result
