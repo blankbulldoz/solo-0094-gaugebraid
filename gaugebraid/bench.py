@@ -6,9 +6,10 @@ from threading import Barrier
 from .demo import batch
 
 
-def drive(client, probes, iterations, size):
+def drive(client, probes, iterations, size, *, workers=None):
     """Run one continuous producer per probe and keep client-side measurements."""
     ready = Barrier(len(probes))
+    workers = workers or len(probes)
 
     def producer(probe):
         last = client.get(f"/probes/{probe}")["last"]
@@ -17,7 +18,7 @@ def drive(client, probes, iterations, size):
         return [client.exchange(f"/probes/{probe}/batches", batch(sequence, size, noise=ordinal))
                 for ordinal, sequence in enumerate(range(first, first + iterations))]
 
-    with ThreadPoolExecutor(max_workers=len(probes)) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         runs = list(pool.map(producer, probes))
     observations = [row for run in runs for row in run]
     durations = sorted(row[2] for row in observations)

@@ -47,6 +47,10 @@
       "command": "python3 -m gaugebraid.operator verify pressure"
     },
     {
+      "workflow_id": "cutover",
+      "command": "python3 -m gaugebraid.operator verify cutover"
+    },
+    {
       "workflow_id": "overview",
       "command": "python3 -m gaugebraid.operator verify workbench"
     }

@@ -31,6 +31,9 @@ form input, form select { display: block; width: 100%; margin-top: .35rem; }
 .notations { padding: .45rem 0 0; margin: .35rem 0 0; border-top: 1px solid var(--line); list-style: none; color: var(--muted); font-size: .78rem; }
 .notations li { padding: .2rem 0; }
 .table-scroll { margin-top: .75rem; overflow-x: auto; }
+.cutover-badge { display: inline-block; padding: .16rem .5rem; border-radius: 999px; font-size: .74rem; white-space: nowrap; }
+.cutover-badge.draining { color: var(--amber); border: 1px solid var(--amber); }
+.cutover-badge.settled { color: var(--mint); border: 1px solid var(--mint); }
 @media (max-width: 760px) {
   .columns { grid-template-columns: minmax(0, 1fr); }
   .meters { grid-template-columns: 1fr 1fr; }
