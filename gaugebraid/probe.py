@@ -10,6 +10,7 @@ class Probe:
         self.name = name
         self.last = None
         self.windows = Windows()
+        self.accepted_samples = 0
         self.lock = Lock()
 
     def submit(self, batch, ticket, journal):
@@ -23,6 +24,8 @@ class Probe:
             self.windows.preflight(batch.samples)
             marker = journal.append(self.name, batch, edition)
             self.windows.merge(batch.samples)
+            # 只有真正接纳的批段才推进已接纳样本数；重投与被拒批段不计数。
+            self.accepted_samples += len(batch.samples)
             self.last = Receipt(batch.sequence, batch.digest, len(batch.samples), edition.revision, marker)
             return self.last.view()
 
@@ -33,4 +36,4 @@ class Probe:
     def read(self):
         with self.lock:
             return {"probe": self.name, "last": self.last.view() if self.last else None,
-                    **self.windows.view()}
+                    "accepted_samples": self.accepted_samples, **self.windows.view()}

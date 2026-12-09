@@ -7,6 +7,7 @@ from time import monotonic, sleep
 from .bench import drive
 from .client import Client
 from .demo import batch
+from .rehearsal import rehearsal
 
 
 def expect(client, path, status, data=None, *, raw=False):
@@ -119,8 +120,13 @@ def workbench(client):
     return {"client": "HTML workbench", "empty_probe": spot["probe"]}
 
 
+def reconcile(client):
+    return rehearsal(client)
+
+
 CHECKS = {"intake": intake, "windows": windows, "evidence": evidence,
-          "online": online, "pressure": pressure, "workbench": workbench}
+          "online": online, "pressure": pressure, "workbench": workbench,
+          "reconcile": reconcile}
 
 
 def run_local(name):

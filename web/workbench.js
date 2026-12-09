@@ -3,6 +3,7 @@ import {drawLive} from './overview.js';
 import {drawWindow, drawWindows} from './plot.js';
 import {attachOperations, showProfile} from './operations.js';
 import {refreshMedium, refreshEvidence} from './evidence.js';
+import {attachReconcile, populateReconcile} from './reconcile.js';
 
 let windows;
 let selectionVersion = 0;
@@ -30,6 +31,7 @@ async function refresh() {
     const state = await request('/live');
     drawLive(state);
     showProfile(state.edition, state.history.length > 1);
+    populateReconcile(state.probes);
     connection();
     await Promise.all([probeView(), refreshMedium()]);
   } catch (error) {
@@ -40,6 +42,7 @@ async function refresh() {
 }
 
 attachOperations(refresh);
+attachReconcile();
 byId('probe').addEventListener('change', () => probeView().catch(connection));
 for (const control of ['window', 'operation']) byId(control).addEventListener('change', () => drawWindow(windows));
 byId('reload').addEventListener('click', refresh);

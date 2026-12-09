@@ -46,6 +46,22 @@
         <div class="table-scroll"><table><thead><tr><th>帧号</th><th>探针</th><th>批段序号</th><th>接纳代次</th><th>样本数</th></tr></thead><tbody id="evidence"></tbody></table></div>
       </section>
       <section class="bay span">
+        <div class="bay-title"><div><h2>双探针拍窗核对</h2><p id="reconcile-note">同一服务时点的一次性快照：区分已封空窗、打开中与已淘汰拍窗</p></div></div>
+        <form id="reconcile-form">
+          <div class="form-pair">
+            <label>左路探针<select name="left"></select></label>
+            <label>右路探针<select name="right"></select></label>
+          </div>
+          <div class="form-pair">
+            <label>起点拍号<input name="start" type="number" min="0" step="64" value="0" required></label>
+            <label>覆盖拍窗数<input name="span" type="number" min="1" max="16" value="8" required></label>
+          </div>
+          <div class="actions"><button class="primary" type="submit">一次性核对</button></div>
+        </form>
+        <p id="reconcile-status" class="notice" role="status"></p>
+        <div class="table-scroll"><table><thead><tr><th>拍窗</th><th>合并状态</th><th>左路</th><th>右路</th><th>分布样本（读/写/刷）</th></tr></thead><tbody id="reconcile-rows"></tbody></table></div>
+      </section>
+      <section class="bay span">
         <div class="bay-title"><div><h2>在途批段</h2><p>按接纳时的策略代次列出</p></div></div>
         <div class="table-scroll"><table><thead><tr><th>探针</th><th>批段序号</th><th>接纳代次</th><th>已在途</th></tr></thead><tbody id="active"></tbody></table></div>
       </section>

@@ -4,6 +4,7 @@ import json
 from .bench import drive
 from .client import Client
 from .inspect_run import CHECKS, run_local
+from .rehearsal import rehearsal
 
 
 def main():
@@ -16,10 +17,17 @@ def main():
     run.add_argument("--probes", default="rill-a,rill-b,rill-c")
     run.add_argument("--batches", type=int, default=36)
     run.add_argument("--samples", type=int, default=256)
+    reconcile = commands.add_parser("reconcile", help="双探针拍窗一次性核对演练（默认隔离实例）")
+    reconcile.add_argument("--origin", help="指定正在运行的接收站；缺省时使用干净临时实例")
     options = cli.parse_args()
     if options.command == "verify":
         names = CHECKS if options.workflow == "all" else (options.workflow,)
         result = {name: run_local(name) for name in names}
+    elif options.command == "reconcile":
+        if options.origin:
+            result = rehearsal(Client(options.origin))
+        else:
+            result = run_local("reconcile")
     else:
         probes = options.probes.split(",")
         if len(set(probes)) != len(probes) or not 1 <= len(probes) <= 8:

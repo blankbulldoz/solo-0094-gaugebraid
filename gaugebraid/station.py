@@ -2,6 +2,7 @@ from .admission import Admission
 from .batches import Batch
 from .journal import Journal
 from .process import Process
+from .reconcile import Reconcile
 from .registry import Registry
 
 
@@ -11,6 +12,7 @@ class Station:
         self.admission = Admission(profile)
         self.journal = Journal(root, ceiling)
         self.process = Process()
+        self.reconcile = Reconcile(self.registry)
 
     def accept(self, name, payload):
         probe = self.registry.find(name)
