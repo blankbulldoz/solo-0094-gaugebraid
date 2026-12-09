@@ -2,6 +2,8 @@ from http import HTTPStatus
 from urllib.parse import parse_qs, urlsplit
 
 from .assets import load
+from .context import context as build_context
+from .context import query_params as context_params
 from .faults import Rejected, invalid
 from .profile import Profile
 from .sample import integer
@@ -51,6 +53,10 @@ def route_request(station, method, target, read):
         if method == "POST" and action == "frontier":
             result = station.registry.find(probe).advance(fields(read(), ("frontier",))["frontier"])
             return HTTPStatus.OK, result, None
+        if method == "GET" and action == "context":
+            station.registry.find(probe)
+            sequence, index, before, after = context_params(url.query)
+            return HTTPStatus.OK, build_context(station, probe, sequence, index, before, after), None
         if method == "GET" and not action:
             return HTTPStatus.OK, station.registry.find(probe).read(), None
     raise Rejected(HTTPStatus.NOT_FOUND, "unknown_route", "没有该操作入口")

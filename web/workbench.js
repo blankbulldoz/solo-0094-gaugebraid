@@ -3,6 +3,7 @@ import {drawLive} from './overview.js';
 import {drawWindow, drawWindows} from './plot.js';
 import {attachOperations, showProfile} from './operations.js';
 import {refreshMedium, refreshEvidence} from './evidence.js';
+import {attachContext} from './context.js';
 
 let windows;
 let selectionVersion = 0;
@@ -40,6 +41,7 @@ async function refresh() {
 }
 
 attachOperations(refresh);
+attachContext();
 byId('probe').addEventListener('change', () => probeView().catch(connection));
 for (const control of ['window', 'operation']) byId(control).addEventListener('change', () => drawWindow(windows));
 byId('reload').addEventListener('click', refresh);

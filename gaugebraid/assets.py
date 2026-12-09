@@ -6,6 +6,7 @@ MAP = {"/": ENTRY, **{f"/panel/{name}": (name, mime) for name, mime in (
     ("theme.css", "text/css"), ("layout.css", "text/css"), ("workbench.js", "text/javascript"),
     ("http.js", "text/javascript"), ("plot.js", "text/javascript"), ("overview.js", "text/javascript"),
     ("operations.js", "text/javascript"), ("evidence.js", "text/javascript"),
+    ("context.js", "text/javascript"),
 )}}
 
 

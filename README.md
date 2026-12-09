@@ -39,6 +39,7 @@ docker run --rm --name gaugebraid-lab -p 127.0.0.1:8734:8734 gaugebraid:local
 | `POST /probes/{probe}/frontier` | `{"frontier":64}`，关闭 64 拍之前的窗口 |
 | `GET /medium` | 滚动留证字节数、帧数、片数及单片上限 |
 | `GET /evidence?limit=8` | 保留的原始帧尾部。`limit` 可取 1–16，按帧号递增 |
+| `GET /probes/{probe}/context?sequence=…&index=…&before=12&after=12` | 慢操作原始上下文，按探针原始提交顺序返回，缺口标明原因 |
 | `POST /publish` | `{"expected":1,"profile":{"mode":"quiet","max_inflight":6,"max_samples":512}}` |
 | `POST /restore` | `{"expected":2}`，以新代次复原上一份配置 |
 
@@ -54,6 +55,20 @@ curl --fail-with-body -sS http://127.0.0.1:8734/pulse/v1/probes/bench-x/batches 
 
 档位 `quiet` 只聚合，`bundle` 写入并同步完整原始批段，`forensic` 细化大批段的同步粒度。两个留证档位产生同语义的 NDJSON 帧。每片不拆分批段，保留最近两片，轮转期间创建新片时最多短暂占用第三片空间。若当前片写入遇到介质错误，接收端可以发布 `quiet` 继续聚合，进程生命周期内会保守禁用写证。业务拒绝可按 `error` 字段识别；断线后先读探针回执再判断下一序号。留证帧号和探针序号分别独立，关闭留证不会推进帧号。
 
+## 慢操作原始上下文查阅
+
+值班员排查读写毛刺时，用 `GET /probes/{probe}/context` 按探针原始提交顺序取回同一慢点前后的原始样本。慢操作身份由批段序号 `sequence` 与批段内样本下标 `index` 确定，`before`、`after` 分别取慢点前后的样本条数（默认各 12，单边 0–24，前后合计不超过 24，含慢点单次最多返回 25 条原始样本）。
+
+返回的 `samples` 严格按该探针的原始提交顺序排列，每条带 `position`（`before`/`slow`/`after`）、所属批段、下标、帧号、接纳代次与原始 `tick`/`operation`/`micros`。任何无法连续取得的区间都在 `gaps` 中标明原因并截断，缺口两侧的样本不会被当作相邻样本拼接：
+
+- `evidence_quiet`：该区间在 `quiet` 档位接纳，回执 `evidence_frame` 为 `null`，没有原始帧；慢点本身处于该区间时返回 404。
+- `evidence_rotated`：该区间所在留证片已被轮转删除；慢点本身已轮出时返回 404。
+- `evidence_boundary`：已到该探针进程内已知的提交边界。
+- `evidence_budget`：本次查询从介质读取的原始留证达到 256 KiB 上限，剩余上下文未读取。
+- `evidence_pruned`：区间早于进程内留证账目的有界保留范围，证据不足。
+
+`read` 字段给出本次实际读取字节数、预算、读到的帧数与片数，单次查询读取的原始留证总计不超过 256 KiB（跳过的行同样计入字节）。查询与档位变化都在同一实例完成，查询期间采集端继续接单、帧号继续推进；再次查询同一慢点时其帧号与上下文保持稳定。用 192 样本批段、慢点放在批段首或尾、前后各 12 条的演练见 `python3 -m gaugebraid.operator verify context`。
+
 ## 工作流验证
 
 ```sh
@@ -61,4 +76,4 @@ python3 -m compileall -q gaugebraid
 python3 -m gaugebraid.operator verify all
 ```
 
-生产工作流检查使用隔离临时路径和真实 HTTP 请求，涵盖工作台、批段重投、封线、留证轮转、同进程策略切换及接纳饱和。自动化测试留待后续。
+生产工作流检查使用隔离临时路径和真实 HTTP 请求，涵盖工作台、批段重投、封线、留证轮转、同进程策略切换、接纳饱和以及慢操作原始上下文（跨批段、跨留证片、相邻慢点重叠、`quiet` 无采样与旧片轮出两类缺口、256 KiB 读取预算和查询期间持续接单）。自动化测试留待后续。

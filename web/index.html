@@ -46,6 +46,20 @@
         <div class="table-scroll"><table><thead><tr><th>帧号</th><th>探针</th><th>批段序号</th><th>接纳代次</th><th>样本数</th></tr></thead><tbody id="evidence"></tbody></table></div>
       </section>
       <section class="bay span">
+        <div class="bay-title"><div><h2>慢操作原始上下文</h2><p id="context-note">按探针原始提交顺序查阅慢点前后样本，缺口会标明原因</p></div></div>
+        <form id="context-form" class="context-form">
+          <label>探针<input name="probe" value="bench-x" required></label>
+          <label>批段序号<input name="sequence" type="number" min="1" required></label>
+          <label>样本下标<input name="index" type="number" min="0" max="511" required></label>
+          <label>前几条<input name="before" type="number" min="0" max="24" value="12"></label>
+          <label>后几条<input name="after" type="number" min="0" max="24" value="12"></label>
+          <button class="primary" type="submit">查阅上下文</button>
+        </form>
+        <p id="context-status" class="notice" role="status"></p>
+        <div class="table-scroll"><table><thead><tr><th>位置</th><th>批段</th><th>下标</th><th>帧号</th><th>事件拍</th><th>操作</th><th>时延 µs</th></tr></thead><tbody id="context-rows"></tbody></table></div>
+        <ul id="context-gaps" class="notations" aria-label="上下文缺口"></ul>
+      </section>
+      <section class="bay span">
         <div class="bay-title"><div><h2>在途批段</h2><p>按接纳时的策略代次列出</p></div></div>
         <div class="table-scroll"><table><thead><tr><th>探针</th><th>批段序号</th><th>接纳代次</th><th>已在途</th></tr></thead><tbody id="active"></tbody></table></div>
       </section>
