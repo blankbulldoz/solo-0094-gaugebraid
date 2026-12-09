@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .gaugebraid-data/
 .DS_Store
+deploy/build/
+deploy/out/
