@@ -4,6 +4,7 @@ SYNC_STRIDE = 512
 
 
 def append_frame(path, content, mode):
+    syncs = 0
     with path.open("ab", buffering=0) as out:
         before = out.tell()
         stride = SYNC_STRIDE if mode == "forensic" else len(content)
@@ -16,9 +17,11 @@ def append_frame(path, content, mode):
                         raise OSError("empty evidence write")
                     remainder = remainder[written:]
                 os.fsync(out.fileno())
+                syncs += 1
         except OSError:
             out.truncate(before)
             raise
+    return syncs
 
 
 def retained_tail(path, limit):

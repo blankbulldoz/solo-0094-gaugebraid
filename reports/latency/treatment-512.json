@@ -1,0 +1,7263 @@
+{
+  "goal_ms": 60.0,
+  "goal_met": true,
+  "volume": {
+    "path": "/workspace/.gaugebraid-data/latency-lab",
+    "fs_id": 0,
+    "block_bytes": 4096,
+    "total_bytes": 494384795648,
+    "available_bytes": 100770459648,
+    "hostname": "aebbbca8e3fc",
+    "kernel": "7.2.12-orbstack-00394-gbecdd6130068"
+  },
+  "docket": "/workspace/.gaugebraid-data/latency-lab/cell-forensic-5_t3g6ro/docket-kdbv5ob7",
+  "process_identity": {
+    "start": {
+      "pid": 10854,
+      "instance": "cf77b8a9d0fa46aab4806570f98f574a",
+      "uptime_ms": 1,
+      "linux": {
+        "available": true,
+        "start_ticks": 13264963,
+        "cpu_ticks": 3,
+        "threads": 2,
+        "rss_bytes": 21860352,
+        "io": {
+          "rchar": 2774630,
+          "wchar": 28,
+          "syscr": 256,
+          "syscw": 1,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "cancelled_write_bytes": 0
+        }
+      }
+    },
+    "at_cutover": {
+      "pid": 10854,
+      "instance": "cf77b8a9d0fa46aab4806570f98f574a",
+      "uptime_ms": 4543,
+      "linux": {
+        "available": true,
+        "start_ticks": 13264963,
+        "cpu_ticks": 400,
+        "threads": 3,
+        "rss_bytes": 23445504,
+        "io": {
+          "rchar": 2775805,
+          "wchar": 2518489,
+          "syscr": 268,
+          "syscw": 4969,
+          "read_bytes": 0,
+          "write_bytes": 2518461,
+          "cancelled_write_bytes": 0
+        }
+      }
+    },
+    "end": {
+      "pid": 10854,
+      "instance": "cf77b8a9d0fa46aab4806570f98f574a",
+      "uptime_ms": 5234,
+      "linux": {
+        "available": true,
+        "start_ticks": 13264963,
+        "cpu_ticks": 459,
+        "threads": 2,
+        "rss_bytes": 23568384,
+        "io": {
+          "rchar": 2777013,
+          "wchar": 5037085,
+          "syscr": 280,
+          "syscw": 5077,
+          "read_bytes": 0,
+          "write_bytes": 5037057,
+          "cancelled_write_bytes": 0
+        }
+      }
+    },
+    "same_instance": true,
+    "same_pid": true
+  },
+  "edition_history": [
+    {
+      "revision": 2,
+      "profile": {
+        "mode": "bundle",
+        "max_inflight": 6,
+        "max_samples": 512
+      },
+      "action": "publish"
+    },
+    {
+      "revision": 1,
+      "profile": {
+        "mode": "forensic",
+        "max_inflight": 6,
+        "max_samples": 512
+      },
+      "action": "startup"
+    }
+  ],
+  "medium": {
+    "start": {
+      "bytes_written": 0,
+      "frames_written": 0,
+      "segments": 0,
+      "segment_budget": 131072,
+      "sync_calls": 0,
+      "writable": true
+    },
+    "end": {
+      "bytes_written": 5037057,
+      "frames_written": 216,
+      "segments": 2,
+      "segment_budget": 131072,
+      "sync_calls": 5076,
+      "writable": true
+    }
+  },
+  "before": {
+    "label": "before",
+    "phase": {
+      "status": {
+        "201": 108
+      },
+      "p50_ms": 94.845,
+      "p90_ms": 243.887,
+      "p95_ms": 290.121,
+      "p99_ms": 409.77,
+      "worst_ms": 430.199,
+      "accepted": 108,
+      "accepted_samples": 55296,
+      "revisions": [
+        1
+      ],
+      "payload_size": 512,
+      "rows": [
+        {
+          "probe": "rill-a",
+          "sequence": 1,
+          "status": 201,
+          "duration_ms": 48.805,
+          "revision": 1,
+          "evidence_frame": 2,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 2,
+          "status": 201,
+          "duration_ms": 64.891,
+          "revision": 1,
+          "evidence_frame": 5,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 3,
+          "status": 201,
+          "duration_ms": 62.846,
+          "revision": 1,
+          "evidence_frame": 8,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 4,
+          "status": 201,
+          "duration_ms": 78.48,
+          "revision": 1,
+          "evidence_frame": 11,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 5,
+          "status": 201,
+          "duration_ms": 67.894,
+          "revision": 1,
+          "evidence_frame": 14,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 6,
+          "status": 201,
+          "duration_ms": 78.384,
+          "revision": 1,
+          "evidence_frame": 17,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 7,
+          "status": 201,
+          "duration_ms": 71.728,
+          "revision": 1,
+          "evidence_frame": 20,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 8,
+          "status": 201,
+          "duration_ms": 60.918,
+          "revision": 1,
+          "evidence_frame": 23,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 9,
+          "status": 201,
+          "duration_ms": 63.953,
+          "revision": 1,
+          "evidence_frame": 26,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23196
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 10,
+          "status": 201,
+          "duration_ms": 62.797,
+          "revision": 1,
+          "evidence_frame": 29,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 11,
+          "status": 201,
+          "duration_ms": 61.318,
+          "revision": 1,
+          "evidence_frame": 32,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 12,
+          "status": 201,
+          "duration_ms": 80.746,
+          "revision": 1,
+          "evidence_frame": 35,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 13,
+          "status": 201,
+          "duration_ms": 90.37,
+          "revision": 1,
+          "evidence_frame": 38,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 14,
+          "status": 201,
+          "duration_ms": 108.911,
+          "revision": 1,
+          "evidence_frame": 41,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 15,
+          "status": 201,
+          "duration_ms": 262.91,
+          "revision": 1,
+          "evidence_frame": 44,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 16,
+          "status": 201,
+          "duration_ms": 430.199,
+          "revision": 1,
+          "evidence_frame": 47,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 17,
+          "status": 201,
+          "duration_ms": 123.938,
+          "revision": 1,
+          "evidence_frame": 50,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 18,
+          "status": 201,
+          "duration_ms": 409.77,
+          "revision": 1,
+          "evidence_frame": 53,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 19,
+          "status": 201,
+          "duration_ms": 166.755,
+          "revision": 1,
+          "evidence_frame": 56,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 20,
+          "status": 201,
+          "duration_ms": 195.803,
+          "revision": 1,
+          "evidence_frame": 59,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 21,
+          "status": 201,
+          "duration_ms": 102.307,
+          "revision": 1,
+          "evidence_frame": 62,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 22,
+          "status": 201,
+          "duration_ms": 101.094,
+          "revision": 1,
+          "evidence_frame": 65,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 23,
+          "status": 201,
+          "duration_ms": 173.172,
+          "revision": 1,
+          "evidence_frame": 68,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 24,
+          "status": 201,
+          "duration_ms": 121.375,
+          "revision": 1,
+          "evidence_frame": 71,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 25,
+          "status": 201,
+          "duration_ms": 118.021,
+          "revision": 1,
+          "evidence_frame": 74,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 26,
+          "status": 201,
+          "duration_ms": 148.674,
+          "revision": 1,
+          "evidence_frame": 77,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 27,
+          "status": 201,
+          "duration_ms": 105.657,
+          "revision": 1,
+          "evidence_frame": 80,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 28,
+          "status": 201,
+          "duration_ms": 109.614,
+          "revision": 1,
+          "evidence_frame": 83,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 29,
+          "status": 201,
+          "duration_ms": 191.434,
+          "revision": 1,
+          "evidence_frame": 86,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 30,
+          "status": 201,
+          "duration_ms": 144.709,
+          "revision": 1,
+          "evidence_frame": 89,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 31,
+          "status": 201,
+          "duration_ms": 89.433,
+          "revision": 1,
+          "evidence_frame": 92,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 32,
+          "status": 201,
+          "duration_ms": 95.99,
+          "revision": 1,
+          "evidence_frame": 95,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 33,
+          "status": 201,
+          "duration_ms": 83.13,
+          "revision": 1,
+          "evidence_frame": 98,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 34,
+          "status": 201,
+          "duration_ms": 86.139,
+          "revision": 1,
+          "evidence_frame": 101,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 35,
+          "status": 201,
+          "duration_ms": 93.096,
+          "revision": 1,
+          "evidence_frame": 104,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 36,
+          "status": 201,
+          "duration_ms": 82.35,
+          "revision": 1,
+          "evidence_frame": 107,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 1,
+          "status": 201,
+          "duration_ms": 69.054,
+          "revision": 1,
+          "evidence_frame": 3,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 2,
+          "status": 201,
+          "duration_ms": 65.63,
+          "revision": 1,
+          "evidence_frame": 6,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 3,
+          "status": 201,
+          "duration_ms": 62.007,
+          "revision": 1,
+          "evidence_frame": 9,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 4,
+          "status": 201,
+          "duration_ms": 80.189,
+          "revision": 1,
+          "evidence_frame": 12,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 5,
+          "status": 201,
+          "duration_ms": 71.3,
+          "revision": 1,
+          "evidence_frame": 15,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 6,
+          "status": 201,
+          "duration_ms": 75.017,
+          "revision": 1,
+          "evidence_frame": 18,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 7,
+          "status": 201,
+          "duration_ms": 68.506,
+          "revision": 1,
+          "evidence_frame": 21,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 8,
+          "status": 201,
+          "duration_ms": 63.439,
+          "revision": 1,
+          "evidence_frame": 24,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 9,
+          "status": 201,
+          "duration_ms": 63.913,
+          "revision": 1,
+          "evidence_frame": 27,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23201
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 10,
+          "status": 201,
+          "duration_ms": 59.109,
+          "revision": 1,
+          "evidence_frame": 30,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 11,
+          "status": 201,
+          "duration_ms": 63.635,
+          "revision": 1,
+          "evidence_frame": 33,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 12,
+          "status": 201,
+          "duration_ms": 98.831,
+          "revision": 1,
+          "evidence_frame": 36,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 13,
+          "status": 201,
+          "duration_ms": 77.856,
+          "revision": 1,
+          "evidence_frame": 39,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 14,
+          "status": 201,
+          "duration_ms": 256.101,
+          "revision": 1,
+          "evidence_frame": 42,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 15,
+          "status": 201,
+          "duration_ms": 197.349,
+          "revision": 1,
+          "evidence_frame": 45,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 16,
+          "status": 201,
+          "duration_ms": 353.158,
+          "revision": 1,
+          "evidence_frame": 48,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 17,
+          "status": 201,
+          "duration_ms": 178.997,
+          "revision": 1,
+          "evidence_frame": 51,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 18,
+          "status": 201,
+          "duration_ms": 368.872,
+          "revision": 1,
+          "evidence_frame": 54,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 19,
+          "status": 201,
+          "duration_ms": 195.284,
+          "revision": 1,
+          "evidence_frame": 57,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 20,
+          "status": 201,
+          "duration_ms": 158.784,
+          "revision": 1,
+          "evidence_frame": 60,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 21,
+          "status": 201,
+          "duration_ms": 106.444,
+          "revision": 1,
+          "evidence_frame": 63,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 22,
+          "status": 201,
+          "duration_ms": 159.95,
+          "revision": 1,
+          "evidence_frame": 66,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 23,
+          "status": 201,
+          "duration_ms": 104.183,
+          "revision": 1,
+          "evidence_frame": 69,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 24,
+          "status": 201,
+          "duration_ms": 115.153,
+          "revision": 1,
+          "evidence_frame": 72,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 25,
+          "status": 201,
+          "duration_ms": 174.491,
+          "revision": 1,
+          "evidence_frame": 75,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 26,
+          "status": 201,
+          "duration_ms": 108.461,
+          "revision": 1,
+          "evidence_frame": 78,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 27,
+          "status": 201,
+          "duration_ms": 103.359,
+          "revision": 1,
+          "evidence_frame": 81,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 28,
+          "status": 201,
+          "duration_ms": 112.37,
+          "revision": 1,
+          "evidence_frame": 84,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 29,
+          "status": 201,
+          "duration_ms": 202.049,
+          "revision": 1,
+          "evidence_frame": 87,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 30,
+          "status": 201,
+          "duration_ms": 129.047,
+          "revision": 1,
+          "evidence_frame": 90,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 31,
+          "status": 201,
+          "duration_ms": 94.845,
+          "revision": 1,
+          "evidence_frame": 93,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 32,
+          "status": 201,
+          "duration_ms": 84.945,
+          "revision": 1,
+          "evidence_frame": 96,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 33,
+          "status": 201,
+          "duration_ms": 85.215,
+          "revision": 1,
+          "evidence_frame": 99,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 34,
+          "status": 201,
+          "duration_ms": 92.651,
+          "revision": 1,
+          "evidence_frame": 102,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 35,
+          "status": 201,
+          "duration_ms": 88.48,
+          "revision": 1,
+          "evidence_frame": 105,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 36,
+          "status": 201,
+          "duration_ms": 80.247,
+          "revision": 1,
+          "evidence_frame": 108,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 1,
+          "status": 201,
+          "duration_ms": 27.795,
+          "revision": 1,
+          "evidence_frame": 1,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 2,
+          "status": 201,
+          "duration_ms": 64.193,
+          "revision": 1,
+          "evidence_frame": 4,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 3,
+          "status": 201,
+          "duration_ms": 65.32,
+          "revision": 1,
+          "evidence_frame": 7,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 4,
+          "status": 201,
+          "duration_ms": 74.229,
+          "revision": 1,
+          "evidence_frame": 10,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 5,
+          "status": 201,
+          "duration_ms": 68.727,
+          "revision": 1,
+          "evidence_frame": 13,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 6,
+          "status": 201,
+          "duration_ms": 76.009,
+          "revision": 1,
+          "evidence_frame": 16,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 7,
+          "status": 201,
+          "duration_ms": 71.503,
+          "revision": 1,
+          "evidence_frame": 19,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 8,
+          "status": 201,
+          "duration_ms": 67.543,
+          "revision": 1,
+          "evidence_frame": 22,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 9,
+          "status": 201,
+          "duration_ms": 62.104,
+          "revision": 1,
+          "evidence_frame": 25,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23204
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 10,
+          "status": 201,
+          "duration_ms": 64.347,
+          "revision": 1,
+          "evidence_frame": 28,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 11,
+          "status": 201,
+          "duration_ms": 61.934,
+          "revision": 1,
+          "evidence_frame": 31,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 12,
+          "status": 201,
+          "duration_ms": 74.418,
+          "revision": 1,
+          "evidence_frame": 34,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 13,
+          "status": 201,
+          "duration_ms": 90.246,
+          "revision": 1,
+          "evidence_frame": 37,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 14,
+          "status": 201,
+          "duration_ms": 89.17,
+          "revision": 1,
+          "evidence_frame": 40,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 15,
+          "status": 201,
+          "duration_ms": 265.234,
+          "revision": 1,
+          "evidence_frame": 43,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 16,
+          "status": 201,
+          "duration_ms": 342.479,
+          "revision": 1,
+          "evidence_frame": 46,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 17,
+          "status": 201,
+          "duration_ms": 205.568,
+          "revision": 1,
+          "evidence_frame": 49,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 18,
+          "status": 201,
+          "duration_ms": 290.121,
+          "revision": 1,
+          "evidence_frame": 52,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 19,
+          "status": 201,
+          "duration_ms": 256.968,
+          "revision": 1,
+          "evidence_frame": 55,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 20,
+          "status": 201,
+          "duration_ms": 243.887,
+          "revision": 1,
+          "evidence_frame": 58,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 21,
+          "status": 201,
+          "duration_ms": 99.465,
+          "revision": 1,
+          "evidence_frame": 61,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 22,
+          "status": 201,
+          "duration_ms": 101.215,
+          "revision": 1,
+          "evidence_frame": 64,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 23,
+          "status": 201,
+          "duration_ms": 160.49,
+          "revision": 1,
+          "evidence_frame": 67,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 24,
+          "status": 201,
+          "duration_ms": 117.087,
+          "revision": 1,
+          "evidence_frame": 70,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 25,
+          "status": 201,
+          "duration_ms": 130.198,
+          "revision": 1,
+          "evidence_frame": 73,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 26,
+          "status": 201,
+          "duration_ms": 142.044,
+          "revision": 1,
+          "evidence_frame": 76,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 27,
+          "status": 201,
+          "duration_ms": 111.882,
+          "revision": 1,
+          "evidence_frame": 79,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 28,
+          "status": 201,
+          "duration_ms": 111.376,
+          "revision": 1,
+          "evidence_frame": 82,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 29,
+          "status": 201,
+          "duration_ms": 138.523,
+          "revision": 1,
+          "evidence_frame": 85,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 30,
+          "status": 201,
+          "duration_ms": 179.839,
+          "revision": 1,
+          "evidence_frame": 88,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 31,
+          "status": 201,
+          "duration_ms": 112.981,
+          "revision": 1,
+          "evidence_frame": 91,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 32,
+          "status": 201,
+          "duration_ms": 94.643,
+          "revision": 1,
+          "evidence_frame": 94,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 33,
+          "status": 201,
+          "duration_ms": 88.035,
+          "revision": 1,
+          "evidence_frame": 97,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 34,
+          "status": 201,
+          "duration_ms": 80.419,
+          "revision": 1,
+          "evidence_frame": 100,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 35,
+          "status": 201,
+          "duration_ms": 98.289,
+          "revision": 1,
+          "evidence_frame": 103,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 36,
+          "status": 201,
+          "duration_ms": 83.835,
+          "revision": 1,
+          "evidence_frame": 106,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        }
+      ]
+    },
+    "expected_revision": 1,
+    "process_before": {
+      "pid": 10854,
+      "instance": "cf77b8a9d0fa46aab4806570f98f574a",
+      "uptime_ms": 2,
+      "linux": {
+        "available": true,
+        "start_ticks": 13264963,
+        "cpu_ticks": 3,
+        "threads": 2,
+        "rss_bytes": 21991424,
+        "io": {
+          "rchar": 2775015,
+          "wchar": 28,
+          "syscr": 260,
+          "syscw": 1,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "cancelled_write_bytes": 0
+        }
+      }
+    },
+    "process_after": {
+      "pid": 10854,
+      "instance": "cf77b8a9d0fa46aab4806570f98f574a",
+      "uptime_ms": 4526,
+      "linux": {
+        "available": true,
+        "start_ticks": 13264963,
+        "cpu_ticks": 399,
+        "threads": 2,
+        "rss_bytes": 23445504,
+        "io": {
+          "rchar": 2775403,
+          "wchar": 2518489,
+          "syscr": 264,
+          "syscw": 4969,
+          "read_bytes": 0,
+          "write_bytes": 2518461,
+          "cancelled_write_bytes": 0
+        }
+      }
+    },
+    "medium_before": {
+      "bytes_written": 0,
+      "frames_written": 0,
+      "segments": 0,
+      "segment_budget": 131072,
+      "sync_calls": 0,
+      "writable": true
+    },
+    "medium_after": {
+      "bytes_written": 2518461,
+      "frames_written": 108,
+      "segments": 2,
+      "segment_budget": 131072,
+      "sync_calls": 4968,
+      "writable": true
+    },
+    "sync_calls_observed": 4968
+  },
+  "after": {
+    "label": "after",
+    "phase": {
+      "status": {
+        "201": 108
+      },
+      "p50_ms": 15.966,
+      "p90_ms": 24.217,
+      "p95_ms": 28.177,
+      "p99_ms": 31.325,
+      "worst_ms": 36.86,
+      "accepted": 108,
+      "accepted_samples": 55296,
+      "revisions": [
+        2
+      ],
+      "payload_size": 512,
+      "rows": [
+        {
+          "probe": "rill-a",
+          "sequence": 37,
+          "status": 201,
+          "duration_ms": 24.432,
+          "revision": 2,
+          "evidence_frame": 111,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 38,
+          "status": 201,
+          "duration_ms": 17.554,
+          "revision": 2,
+          "evidence_frame": 114,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 39,
+          "status": 201,
+          "duration_ms": 28.487,
+          "revision": 2,
+          "evidence_frame": 118,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 40,
+          "status": 201,
+          "duration_ms": 11.338,
+          "revision": 2,
+          "evidence_frame": 121,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 41,
+          "status": 201,
+          "duration_ms": 20.903,
+          "revision": 2,
+          "evidence_frame": 123,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 42,
+          "status": 201,
+          "duration_ms": 21.848,
+          "revision": 2,
+          "evidence_frame": 126,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 43,
+          "status": 201,
+          "duration_ms": 18.526,
+          "revision": 2,
+          "evidence_frame": 129,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 44,
+          "status": 201,
+          "duration_ms": 17.88,
+          "revision": 2,
+          "evidence_frame": 132,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 45,
+          "status": 201,
+          "duration_ms": 6.556,
+          "revision": 2,
+          "evidence_frame": 135,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 46,
+          "status": 201,
+          "duration_ms": 21.883,
+          "revision": 2,
+          "evidence_frame": 138,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 47,
+          "status": 201,
+          "duration_ms": 13.768,
+          "revision": 2,
+          "evidence_frame": 141,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 48,
+          "status": 201,
+          "duration_ms": 28.177,
+          "revision": 2,
+          "evidence_frame": 145,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 49,
+          "status": 201,
+          "duration_ms": 14.089,
+          "revision": 2,
+          "evidence_frame": 148,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 50,
+          "status": 201,
+          "duration_ms": 24.217,
+          "revision": 2,
+          "evidence_frame": 151,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 51,
+          "status": 201,
+          "duration_ms": 14.258,
+          "revision": 2,
+          "evidence_frame": 153,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 52,
+          "status": 201,
+          "duration_ms": 15.491,
+          "revision": 2,
+          "evidence_frame": 155,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 53,
+          "status": 201,
+          "duration_ms": 12.237,
+          "revision": 2,
+          "evidence_frame": 158,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 54,
+          "status": 201,
+          "duration_ms": 18.286,
+          "revision": 2,
+          "evidence_frame": 161,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 55,
+          "status": 201,
+          "duration_ms": 14.48,
+          "revision": 2,
+          "evidence_frame": 163,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 56,
+          "status": 201,
+          "duration_ms": 15.359,
+          "revision": 2,
+          "evidence_frame": 166,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 57,
+          "status": 201,
+          "duration_ms": 16.519,
+          "revision": 2,
+          "evidence_frame": 169,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 58,
+          "status": 201,
+          "duration_ms": 13.901,
+          "revision": 2,
+          "evidence_frame": 171,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 59,
+          "status": 201,
+          "duration_ms": 11.024,
+          "revision": 2,
+          "evidence_frame": 174,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 60,
+          "status": 201,
+          "duration_ms": 14.154,
+          "revision": 2,
+          "evidence_frame": 177,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 61,
+          "status": 201,
+          "duration_ms": 12.083,
+          "revision": 2,
+          "evidence_frame": 180,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 62,
+          "status": 201,
+          "duration_ms": 17.192,
+          "revision": 2,
+          "evidence_frame": 183,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 63,
+          "status": 201,
+          "duration_ms": 18.172,
+          "revision": 2,
+          "evidence_frame": 186,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 64,
+          "status": 201,
+          "duration_ms": 23.373,
+          "revision": 2,
+          "evidence_frame": 190,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 65,
+          "status": 201,
+          "duration_ms": 15.9,
+          "revision": 2,
+          "evidence_frame": 193,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 66,
+          "status": 201,
+          "duration_ms": 17.886,
+          "revision": 2,
+          "evidence_frame": 196,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 67,
+          "status": 201,
+          "duration_ms": 11.608,
+          "revision": 2,
+          "evidence_frame": 199,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 68,
+          "status": 201,
+          "duration_ms": 12.644,
+          "revision": 2,
+          "evidence_frame": 202,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 69,
+          "status": 201,
+          "duration_ms": 16.511,
+          "revision": 2,
+          "evidence_frame": 204,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 70,
+          "status": 201,
+          "duration_ms": 13.363,
+          "revision": 2,
+          "evidence_frame": 207,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 71,
+          "status": 201,
+          "duration_ms": 16.174,
+          "revision": 2,
+          "evidence_frame": 210,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-a",
+          "sequence": 72,
+          "status": 201,
+          "duration_ms": 19.678,
+          "revision": 2,
+          "evidence_frame": 213,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23197
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 37,
+          "status": 201,
+          "duration_ms": 16.407,
+          "revision": 2,
+          "evidence_frame": 110,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 38,
+          "status": 201,
+          "duration_ms": 15.558,
+          "revision": 2,
+          "evidence_frame": 113,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 39,
+          "status": 201,
+          "duration_ms": 11.738,
+          "revision": 2,
+          "evidence_frame": 116,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 40,
+          "status": 201,
+          "duration_ms": 36.86,
+          "revision": 2,
+          "evidence_frame": 119,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 41,
+          "status": 201,
+          "duration_ms": 17.286,
+          "revision": 2,
+          "evidence_frame": 122,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 42,
+          "status": 201,
+          "duration_ms": 12.649,
+          "revision": 2,
+          "evidence_frame": 125,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 43,
+          "status": 201,
+          "duration_ms": 30.913,
+          "revision": 2,
+          "evidence_frame": 128,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 44,
+          "status": 201,
+          "duration_ms": 15.88,
+          "revision": 2,
+          "evidence_frame": 131,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 45,
+          "status": 201,
+          "duration_ms": 9.98,
+          "revision": 2,
+          "evidence_frame": 134,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 46,
+          "status": 201,
+          "duration_ms": 15.51,
+          "revision": 2,
+          "evidence_frame": 137,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 47,
+          "status": 201,
+          "duration_ms": 11.159,
+          "revision": 2,
+          "evidence_frame": 140,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 48,
+          "status": 201,
+          "duration_ms": 11.634,
+          "revision": 2,
+          "evidence_frame": 142,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 49,
+          "status": 201,
+          "duration_ms": 15.401,
+          "revision": 2,
+          "evidence_frame": 144,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 50,
+          "status": 201,
+          "duration_ms": 28.926,
+          "revision": 2,
+          "evidence_frame": 147,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 51,
+          "status": 201,
+          "duration_ms": 24.917,
+          "revision": 2,
+          "evidence_frame": 150,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 52,
+          "status": 201,
+          "duration_ms": 17.847,
+          "revision": 2,
+          "evidence_frame": 154,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 53,
+          "status": 201,
+          "duration_ms": 14.725,
+          "revision": 2,
+          "evidence_frame": 157,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 54,
+          "status": 201,
+          "duration_ms": 21.368,
+          "revision": 2,
+          "evidence_frame": 160,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 55,
+          "status": 201,
+          "duration_ms": 27.75,
+          "revision": 2,
+          "evidence_frame": 164,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 56,
+          "status": 201,
+          "duration_ms": 17.072,
+          "revision": 2,
+          "evidence_frame": 167,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 57,
+          "status": 201,
+          "duration_ms": 15.512,
+          "revision": 2,
+          "evidence_frame": 170,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 58,
+          "status": 201,
+          "duration_ms": 17.557,
+          "revision": 2,
+          "evidence_frame": 173,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 59,
+          "status": 201,
+          "duration_ms": 11.037,
+          "revision": 2,
+          "evidence_frame": 176,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 60,
+          "status": 201,
+          "duration_ms": 14.864,
+          "revision": 2,
+          "evidence_frame": 179,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 61,
+          "status": 201,
+          "duration_ms": 13.786,
+          "revision": 2,
+          "evidence_frame": 182,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 62,
+          "status": 201,
+          "duration_ms": 17.386,
+          "revision": 2,
+          "evidence_frame": 185,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 63,
+          "status": 201,
+          "duration_ms": 12.631,
+          "revision": 2,
+          "evidence_frame": 188,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 64,
+          "status": 201,
+          "duration_ms": 23.996,
+          "revision": 2,
+          "evidence_frame": 191,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 65,
+          "status": 201,
+          "duration_ms": 13.48,
+          "revision": 2,
+          "evidence_frame": 194,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 66,
+          "status": 201,
+          "duration_ms": 15.28,
+          "revision": 2,
+          "evidence_frame": 197,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 67,
+          "status": 201,
+          "duration_ms": 22.013,
+          "revision": 2,
+          "evidence_frame": 201,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 68,
+          "status": 201,
+          "duration_ms": 24.208,
+          "revision": 2,
+          "evidence_frame": 205,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 69,
+          "status": 201,
+          "duration_ms": 22.52,
+          "revision": 2,
+          "evidence_frame": 208,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 70,
+          "status": 201,
+          "duration_ms": 15.267,
+          "revision": 2,
+          "evidence_frame": 211,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 71,
+          "status": 201,
+          "duration_ms": 10.855,
+          "revision": 2,
+          "evidence_frame": 214,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-b",
+          "sequence": 72,
+          "status": 201,
+          "duration_ms": 8.311,
+          "revision": 2,
+          "evidence_frame": 216,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23202
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 37,
+          "status": 201,
+          "duration_ms": 12.068,
+          "revision": 2,
+          "evidence_frame": 109,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 38,
+          "status": 201,
+          "duration_ms": 15.535,
+          "revision": 2,
+          "evidence_frame": 112,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 39,
+          "status": 201,
+          "duration_ms": 14.968,
+          "revision": 2,
+          "evidence_frame": 115,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 40,
+          "status": 201,
+          "duration_ms": 21.828,
+          "revision": 2,
+          "evidence_frame": 117,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 41,
+          "status": 201,
+          "duration_ms": 16.907,
+          "revision": 2,
+          "evidence_frame": 120,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 42,
+          "status": 201,
+          "duration_ms": 28.022,
+          "revision": 2,
+          "evidence_frame": 124,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 43,
+          "status": 201,
+          "duration_ms": 21.492,
+          "revision": 2,
+          "evidence_frame": 127,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 44,
+          "status": 201,
+          "duration_ms": 14.826,
+          "revision": 2,
+          "evidence_frame": 130,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 45,
+          "status": 201,
+          "duration_ms": 17.936,
+          "revision": 2,
+          "evidence_frame": 133,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 46,
+          "status": 201,
+          "duration_ms": 17.179,
+          "revision": 2,
+          "evidence_frame": 136,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 47,
+          "status": 201,
+          "duration_ms": 14.747,
+          "revision": 2,
+          "evidence_frame": 139,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 48,
+          "status": 201,
+          "duration_ms": 17.738,
+          "revision": 2,
+          "evidence_frame": 143,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 49,
+          "status": 201,
+          "duration_ms": 22.865,
+          "revision": 2,
+          "evidence_frame": 146,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 50,
+          "status": 201,
+          "duration_ms": 15.966,
+          "revision": 2,
+          "evidence_frame": 149,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 51,
+          "status": 201,
+          "duration_ms": 31.325,
+          "revision": 2,
+          "evidence_frame": 152,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 52,
+          "status": 201,
+          "duration_ms": 20.271,
+          "revision": 2,
+          "evidence_frame": 156,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 53,
+          "status": 201,
+          "duration_ms": 19.177,
+          "revision": 2,
+          "evidence_frame": 159,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 54,
+          "status": 201,
+          "duration_ms": 15.796,
+          "revision": 2,
+          "evidence_frame": 162,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 55,
+          "status": 201,
+          "duration_ms": 16.534,
+          "revision": 2,
+          "evidence_frame": 165,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 56,
+          "status": 201,
+          "duration_ms": 21.958,
+          "revision": 2,
+          "evidence_frame": 168,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 57,
+          "status": 201,
+          "duration_ms": 17.625,
+          "revision": 2,
+          "evidence_frame": 172,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 58,
+          "status": 201,
+          "duration_ms": 17.008,
+          "revision": 2,
+          "evidence_frame": 175,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 59,
+          "status": 201,
+          "duration_ms": 12.908,
+          "revision": 2,
+          "evidence_frame": 178,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 60,
+          "status": 201,
+          "duration_ms": 14.307,
+          "revision": 2,
+          "evidence_frame": 181,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 61,
+          "status": 201,
+          "duration_ms": 15.027,
+          "revision": 2,
+          "evidence_frame": 184,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 62,
+          "status": 201,
+          "duration_ms": 11.724,
+          "revision": 2,
+          "evidence_frame": 187,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 63,
+          "status": 201,
+          "duration_ms": 10.007,
+          "revision": 2,
+          "evidence_frame": 189,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 64,
+          "status": 201,
+          "duration_ms": 19.829,
+          "revision": 2,
+          "evidence_frame": 192,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 65,
+          "status": 201,
+          "duration_ms": 16.328,
+          "revision": 2,
+          "evidence_frame": 195,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 66,
+          "status": 201,
+          "duration_ms": 15.807,
+          "revision": 2,
+          "evidence_frame": 198,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 67,
+          "status": 201,
+          "duration_ms": 12.019,
+          "revision": 2,
+          "evidence_frame": 200,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 68,
+          "status": 201,
+          "duration_ms": 14.003,
+          "revision": 2,
+          "evidence_frame": 203,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 69,
+          "status": 201,
+          "duration_ms": 14.657,
+          "revision": 2,
+          "evidence_frame": 206,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 70,
+          "status": 201,
+          "duration_ms": 19.714,
+          "revision": 2,
+          "evidence_frame": 209,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 71,
+          "status": 201,
+          "duration_ms": 14.381,
+          "revision": 2,
+          "evidence_frame": 212,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        },
+        {
+          "probe": "rill-c",
+          "sequence": 72,
+          "status": 201,
+          "duration_ms": 16.682,
+          "revision": 2,
+          "evidence_frame": 215,
+          "replayed": false,
+          "receipt_samples": 512,
+          "request_bytes": 23205
+        }
+      ]
+    },
+    "expected_revision": 2,
+    "process_before": {
+      "pid": 10854,
+      "instance": "cf77b8a9d0fa46aab4806570f98f574a",
+      "uptime_ms": 4544,
+      "linux": {
+        "available": true,
+        "start_ticks": 13264963,
+        "cpu_ticks": 400,
+        "threads": 2,
+        "rss_bytes": 23445504,
+        "io": {
+          "rchar": 2776207,
+          "wchar": 2518489,
+          "syscr": 272,
+          "syscw": 4969,
+          "read_bytes": 0,
+          "write_bytes": 2518461,
+          "cancelled_write_bytes": 0
+        }
+      }
+    },
+    "process_after": {
+      "pid": 10854,
+      "instance": "cf77b8a9d0fa46aab4806570f98f574a",
+      "uptime_ms": 5222,
+      "linux": {
+        "available": true,
+        "start_ticks": 13264963,
+        "cpu_ticks": 458,
+        "threads": 2,
+        "rss_bytes": 23568384,
+        "io": {
+          "rchar": 2776610,
+          "wchar": 5037085,
+          "syscr": 276,
+          "syscw": 5077,
+          "read_bytes": 0,
+          "write_bytes": 5037057,
+          "cancelled_write_bytes": 0
+        }
+      }
+    },
+    "medium_before": {
+      "bytes_written": 2518461,
+      "frames_written": 108,
+      "segments": 2,
+      "segment_budget": 131072,
+      "sync_calls": 4968,
+      "writable": true
+    },
+    "medium_after": {
+      "bytes_written": 5037057,
+      "frames_written": 216,
+      "segments": 2,
+      "segment_budget": 131072,
+      "sync_calls": 5076,
+      "writable": true
+    },
+    "sync_calls_observed": 108
+  },
+  "replay_before_treatment": [
+    {
+      "probe": "rill-a",
+      "status": 200,
+      "duration_ms": 3.198,
+      "replayed": true,
+      "revision": 1,
+      "evidence_frame": 107,
+      "digest": "20ab4a4ee861bf4d9ad66611efc0c7a989c5b3a15abb724304ccc5525f57ab50",
+      "digest_matches_original": true,
+      "same_revision_as_original": true,
+      "same_frame_as_original": true
+    },
+    {
+      "probe": "rill-b",
+      "status": 200,
+      "duration_ms": 2.864,
+      "replayed": true,
+      "revision": 1,
+      "evidence_frame": 108,
+      "digest": "22a1aec767ce078599165184a067bbdace9820b6271f84b6706e6f447bcdc221",
+      "digest_matches_original": true,
+      "same_revision_as_original": true,
+      "same_frame_as_original": true
+    },
+    {
+      "probe": "rill-c",
+      "status": 200,
+      "duration_ms": 6.128,
+      "replayed": true,
+      "revision": 1,
+      "evidence_frame": 106,
+      "digest": "7a73c17eb541596a3d012afb4ab04c5e47eb9675e386720310298e803f552b22",
+      "digest_matches_original": true,
+      "same_revision_as_original": true,
+      "same_frame_as_original": true
+    }
+  ],
+  "replay_after_treatment": [
+    {
+      "probe": "rill-a",
+      "status": 200,
+      "duration_ms": 2.811,
+      "replayed": true,
+      "revision": 2,
+      "evidence_frame": 213,
+      "digest": "20ab4a4ee861bf4d9ad66611efc0c7a989c5b3a15abb724304ccc5525f57ab50",
+      "digest_matches_original": true,
+      "same_revision_as_original": true,
+      "same_frame_as_original": true
+    },
+    {
+      "probe": "rill-b",
+      "status": 200,
+      "duration_ms": 2.601,
+      "replayed": true,
+      "revision": 2,
+      "evidence_frame": 216,
+      "digest": "22a1aec767ce078599165184a067bbdace9820b6271f84b6706e6f447bcdc221",
+      "digest_matches_original": true,
+      "same_revision_as_original": true,
+      "same_frame_as_original": true
+    },
+    {
+      "probe": "rill-c",
+      "status": 200,
+      "duration_ms": 2.702,
+      "replayed": true,
+      "revision": 2,
+      "evidence_frame": 215,
+      "digest": "7a73c17eb541596a3d012afb4ab04c5e47eb9675e386720310298e803f552b22",
+      "digest_matches_original": true,
+      "same_revision_as_original": true,
+      "same_frame_as_original": true
+    }
+  ],
+  "histogram_after": {
+    "rill-a": {
+      "frontier": 0,
+      "earliest_retained": 0,
+      "windows": [
+        {
+          "start": 0,
+          "end": 64,
+          "sealed": false,
+          "operations": {
+            "read": {
+              "samples": 12312,
+              "total_us": 28405944,
+              "min_us": 54,
+              "max_us": 27145,
+              "counts": [
+                72,
+                144,
+                504,
+                792,
+                1584,
+                8928,
+                144,
+                144
+              ]
+            },
+            "write": {
+              "samples": 12312,
+              "total_us": 28346112,
+              "min_us": 45,
+              "max_us": 26435,
+              "counts": [
+                72,
+                288,
+                360,
+                864,
+                1584,
+                8928,
+                72,
+                144
+              ]
+            },
+            "flush": {
+              "samples": 12240,
+              "total_us": 28173384,
+              "min_us": 36,
+              "max_us": 27855,
+              "counts": [
+                144,
+                144,
+                432,
+                792,
+                1656,
+                8856,
+                72,
+                144
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "rill-b": {
+      "frontier": 0,
+      "earliest_retained": 0,
+      "windows": [
+        {
+          "start": 0,
+          "end": 64,
+          "sealed": false,
+          "operations": {
+            "read": {
+              "samples": 12312,
+              "total_us": 28547136,
+              "min_us": 55,
+              "max_us": 27396,
+              "counts": [
+                72,
+                144,
+                432,
+                792,
+                1584,
+                9000,
+                144,
+                144
+              ]
+            },
+            "write": {
+              "samples": 12312,
+              "total_us": 28487304,
+              "min_us": 46,
+              "max_us": 26686,
+              "counts": [
+                72,
+                216,
+                360,
+                792,
+                1728,
+                8928,
+                72,
+                144
+              ]
+            },
+            "flush": {
+              "samples": 12240,
+              "total_us": 28296504,
+              "min_us": 37,
+              "max_us": 28106,
+              "counts": [
+                144,
+                144,
+                360,
+                792,
+                1656,
+                9000,
+                0,
+                144
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "rill-c": {
+      "frontier": 0,
+      "earliest_retained": 0,
+      "windows": [
+        {
+          "start": 0,
+          "end": 64,
+          "sealed": false,
+          "operations": {
+            "read": {
+              "samples": 12312,
+              "total_us": 28688328,
+              "min_us": 56,
+              "max_us": 27647,
+              "counts": [
+                72,
+                216,
+                288,
+                792,
+                1584,
+                9072,
+                144,
+                144
+              ]
+            },
+            "write": {
+              "samples": 12312,
+              "total_us": 28628496,
+              "min_us": 47,
+              "max_us": 26937,
+              "counts": [
+                72,
+                216,
+                360,
+                720,
+                1656,
+                9072,
+                72,
+                144
+              ]
+            },
+            "flush": {
+              "samples": 12240,
+              "total_us": 28419624,
+              "min_us": 38,
+              "max_us": 25244,
+              "counts": [
+                144,
+                144,
+                360,
+                648,
+                1656,
+                9072,
+                72,
+                144
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "evidence_tail_after": {
+    "last_frame": 216,
+    "frames": [
+      {
+        "frame": 211,
+        "probe": "rill-b",
+        "sequence": 70,
+        "revision": 2,
+        "digest": "22a1aec767ce078599165184a067bbdace9820b6271f84b6706e6f447bcdc221",
+        "samples": 512,
+        "frame_digest": "eef02f5c739b0d2f7d31c418bfb5ead9cb13300ed716f229bd950e22d7f8e403"
+      },
+      {
+        "frame": 212,
+        "probe": "rill-c",
+        "sequence": 71,
+        "revision": 2,
+        "digest": "7a73c17eb541596a3d012afb4ab04c5e47eb9675e386720310298e803f552b22",
+        "samples": 512,
+        "frame_digest": "369027aa37c92ccc1623a209393afcc6768023c3dab78193e754aeeea64ff915"
+      },
+      {
+        "frame": 213,
+        "probe": "rill-a",
+        "sequence": 72,
+        "revision": 2,
+        "digest": "20ab4a4ee861bf4d9ad66611efc0c7a989c5b3a15abb724304ccc5525f57ab50",
+        "samples": 512,
+        "frame_digest": "150ac3c20e5bddb90e128d069ccd94c7a645b69c9225e1e4a2b88bfea3e7d16d"
+      },
+      {
+        "frame": 214,
+        "probe": "rill-b",
+        "sequence": 71,
+        "revision": 2,
+        "digest": "22a1aec767ce078599165184a067bbdace9820b6271f84b6706e6f447bcdc221",
+        "samples": 512,
+        "frame_digest": "adb7ed4aca56b01b5a200d4fb410a17128271db788c4318a3c3a35635f6a3ee0"
+      },
+      {
+        "frame": 215,
+        "probe": "rill-c",
+        "sequence": 72,
+        "revision": 2,
+        "digest": "7a73c17eb541596a3d012afb4ab04c5e47eb9675e386720310298e803f552b22",
+        "samples": 512,
+        "frame_digest": "4d2fb6d3e56ac4c3de280dcdf4ce360e97e088cb062e13751fbaa4ae5df98090"
+      },
+      {
+        "frame": 216,
+        "probe": "rill-b",
+        "sequence": 72,
+        "revision": 2,
+        "digest": "22a1aec767ce078599165184a067bbdace9820b6271f84b6706e6f447bcdc221",
+        "samples": 512,
+        "frame_digest": "bcf899321d57a5a4d010bf160411c531ae55e3b722247d9f67aac1ee499cc9b5"
+      }
+    ]
+  },
+  "samples_512": {
+    "generator": "gaugebraid.demo.batch(sequence, count, tick=0, noise=probe_ordinal)",
+    "probes": [
+      "rill-a",
+      "rill-b",
+      "rill-c"
+    ],
+    "batch_count": 72,
+    "sequences": [
+      1,
+      72
+    ],
+    "count": 512,
+    "head8_reuses_512_prefix": false,
+    "overall_digest": "a3c5458d75666439069f5c3e1b2bcf42d24e89e45d1f785a06ba83ac9c301f76",
+    "entries": [
+      {
+        "probe": "rill-a",
+        "sequence": 1,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 2,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 3,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 4,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 5,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 6,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 7,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 8,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 9,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 10,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 11,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 12,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 13,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 14,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 15,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 16,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 17,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 18,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 19,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 20,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 21,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 22,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 23,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 24,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 25,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 26,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 27,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 28,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 29,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 30,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 31,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 32,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 33,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 34,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 35,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 36,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 37,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 38,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 39,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 40,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 41,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 42,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 43,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 44,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 45,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 46,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 47,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 48,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 49,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 50,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 51,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 52,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 53,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 54,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 55,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 56,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 57,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 58,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 59,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 60,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 61,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 62,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 63,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 64,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 65,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 66,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 67,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 68,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 69,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 70,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 71,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-a",
+        "sequence": 72,
+        "count": 512,
+        "micros_head8": [
+          24032,
+          99,
+          166,
+          233,
+          300,
+          367,
+          434,
+          501
+        ],
+        "micros_min": 36,
+        "micros_max": 27855,
+        "micros_total": 1179520,
+        "sample_digest": "87890c14d8e1c19d14d7b654795321c8b42e5245b2e360ec8e117660afc7b647"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 1,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 2,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 3,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 4,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 5,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 6,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 7,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 8,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 9,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 10,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 11,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 12,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 13,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 14,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 15,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 16,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 17,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 18,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 19,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 20,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 21,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 22,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 23,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 24,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 25,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 26,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 27,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 28,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 29,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 30,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 31,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 32,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 33,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 34,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 35,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 36,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 37,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 38,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 39,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 40,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 41,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 42,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 43,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 44,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 45,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 46,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 47,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 48,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 49,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 50,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 51,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 52,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 53,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 54,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 55,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 56,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 57,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 58,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 59,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 60,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 61,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 62,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 63,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 64,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 65,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 66,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 67,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 68,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 69,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 70,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 71,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-b",
+        "sequence": 72,
+        "count": 512,
+        "micros_head8": [
+          24283,
+          350,
+          417,
+          484,
+          551,
+          618,
+          685,
+          752
+        ],
+        "micros_min": 37,
+        "micros_max": 28106,
+        "micros_total": 1185152,
+        "sample_digest": "85fbe94dbddfe992d362a22df303a1045abc3ebe137d250efe12dd67d800a39b"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 1,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 2,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 3,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 4,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 5,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 6,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 7,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 8,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 9,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 10,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 11,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 12,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 13,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 14,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 15,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 16,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 17,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 18,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 19,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 20,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 21,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 22,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 23,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 24,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 25,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 26,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 27,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 28,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 29,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 30,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 31,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 32,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 33,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 34,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 35,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 36,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 37,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 38,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 39,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 40,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 41,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 42,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 43,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 44,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 45,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 46,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 47,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 48,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 49,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 50,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 51,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 52,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 53,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 54,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 55,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 56,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 57,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 58,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 59,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 60,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 61,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 62,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 63,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 64,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 65,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 66,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 67,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 68,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 69,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 70,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 71,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      },
+      {
+        "probe": "rill-c",
+        "sequence": 72,
+        "count": 512,
+        "micros_head8": [
+          24534,
+          601,
+          668,
+          735,
+          802,
+          869,
+          936,
+          1003
+        ],
+        "micros_min": 38,
+        "micros_max": 27647,
+        "micros_total": 1190784,
+        "sample_digest": "416be95bdabc803e775fa56998084bca0afeb261ffec1007f4a8ea46d29757d5"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "before: 108 单全部接纳",
+      "ok": true,
+      "detail": 108
+    },
+    {
+      "name": "before: 实收 55296 样本",
+      "ok": true,
+      "detail": 55296
+    },
+    {
+      "name": "before: 代次固定为 1",
+      "ok": true,
+      "detail": [
+        1
+      ]
+    },
+    {
+      "name": "before: 无 429/拒绝",
+      "ok": true,
+      "detail": {
+        "201": 108
+      }
+    },
+    {
+      "name": "after: 108 单全部接纳",
+      "ok": true,
+      "detail": 108
+    },
+    {
+      "name": "after: 实收 55296 样本",
+      "ok": true,
+      "detail": 55296
+    },
+    {
+      "name": "after: 代次固定为 2",
+      "ok": true,
+      "detail": [
+        2
+      ]
+    },
+    {
+      "name": "after: 无 429/拒绝",
+      "ok": true,
+      "detail": {
+        "201": 108
+      }
+    },
+    {
+      "name": "处置后 p95 <= 60 ms",
+      "ok": true,
+      "detail": {
+        "before_p95": 290.121,
+        "after_p95": 28.177
+      }
+    },
+    {
+      "name": "处置前后同进程同 PID",
+      "ok": true,
+      "detail": {
+        "pid": 10854
+      }
+    },
+    {
+      "name": "处置前批段重放返回原代次原帧",
+      "ok": true,
+      "detail": [
+        {
+          "probe": "rill-a",
+          "status": 200,
+          "duration_ms": 3.198,
+          "replayed": true,
+          "revision": 1,
+          "evidence_frame": 107,
+          "digest": "20ab4a4ee861bf4d9ad66611efc0c7a989c5b3a15abb724304ccc5525f57ab50",
+          "digest_matches_original": true,
+          "same_revision_as_original": true,
+          "same_frame_as_original": true
+        },
+        {
+          "probe": "rill-b",
+          "status": 200,
+          "duration_ms": 2.864,
+          "replayed": true,
+          "revision": 1,
+          "evidence_frame": 108,
+          "digest": "22a1aec767ce078599165184a067bbdace9820b6271f84b6706e6f447bcdc221",
+          "digest_matches_original": true,
+          "same_revision_as_original": true,
+          "same_frame_as_original": true
+        },
+        {
+          "probe": "rill-c",
+          "status": 200,
+          "duration_ms": 6.128,
+          "replayed": true,
+          "revision": 1,
+          "evidence_frame": 106,
+          "digest": "7a73c17eb541596a3d012afb4ab04c5e47eb9675e386720310298e803f552b22",
+          "digest_matches_original": true,
+          "same_revision_as_original": true,
+          "same_frame_as_original": true
+        }
+      ]
+    },
+    {
+      "name": "处置后批段重放同样幂等",
+      "ok": true,
+      "detail": [
+        {
+          "probe": "rill-a",
+          "status": 200,
+          "duration_ms": 2.811,
+          "replayed": true,
+          "revision": 2,
+          "evidence_frame": 213,
+          "digest": "20ab4a4ee861bf4d9ad66611efc0c7a989c5b3a15abb724304ccc5525f57ab50",
+          "digest_matches_original": true,
+          "same_revision_as_original": true,
+          "same_frame_as_original": true
+        },
+        {
+          "probe": "rill-b",
+          "status": 200,
+          "duration_ms": 2.601,
+          "replayed": true,
+          "revision": 2,
+          "evidence_frame": 216,
+          "digest": "22a1aec767ce078599165184a067bbdace9820b6271f84b6706e6f447bcdc221",
+          "digest_matches_original": true,
+          "same_revision_as_original": true,
+          "same_frame_as_original": true
+        },
+        {
+          "probe": "rill-c",
+          "status": 200,
+          "duration_ms": 2.702,
+          "replayed": true,
+          "revision": 2,
+          "evidence_frame": 215,
+          "digest": "7a73c17eb541596a3d012afb4ab04c5e47eb9675e386720310298e803f552b22",
+          "digest_matches_original": true,
+          "same_revision_as_original": true,
+          "same_frame_as_original": true
+        }
+      ]
+    },
+    {
+      "name": "留证全程可写且帧数累计 216",
+      "ok": true,
+      "detail": {
+        "frames": 216
+      }
+    },
+    {
+      "name": "处置后同步次数显著下降",
+      "ok": true,
+      "detail": {
+        "before": 4968,
+        "after": 108
+      }
+    }
+  ]
+}

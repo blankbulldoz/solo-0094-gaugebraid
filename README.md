@@ -62,3 +62,18 @@ python3 -m gaugebraid.operator verify all
 ```
 
 生产工作流检查使用隔离临时路径和真实 HTTP 请求，涵盖工作台、批段重投、封线、留证轮转、同进程策略切换及接纳饱和。自动化测试留待后续。
+
+## 批段放大长尾实验
+
+探针把批段放大到 512 样本后出现客户端长尾时，可用实验台在同一台主机、同一持久卷上
+用固定样本序列复现并核对可原地缓解的部分（详见 `reports/latency/RUNBOOK.md`）：
+
+```sh
+python3 -m gaugebraid.latency_lab all     # 矩阵对照 + 同进程热处置 + 8 样本对照
+python3 -m gaugebraid.latency_lab verify  # 用固化负载起新实例独立复核
+```
+
+实验台只走公开 HTTP 入口，分别记录客户端接单耗时、样本 `micros`、`/live` 进程身份与
+Linux 计数、`/medium` 帧字节与 `sync_calls`、`/evidence` 原始帧。`forensic` 档每
+512 字节同步一次，512 样本帧每帧 46 次同步；`bundle` 每帧一次。热处置为同进程
+`publish` 切档，不重启服务；8 样本帧短于 512 字节，两档同步次数相同，处置收益不成立。

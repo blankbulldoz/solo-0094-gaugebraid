@@ -18,6 +18,7 @@ class Journal:
         self.paths: list[Path] = []
         self.length = 0
         self.written = 0
+        self.sync_calls = 0
         self.disabled = False
 
     def append(self, source, batch, edition):
@@ -32,7 +33,8 @@ class Journal:
             rotate = not self.paths or self.length + len(content) > self.ceiling
             path = self.root / f"sheet-{frame:012d}.ndjson" if rotate else self.paths[-1]
             try:
-                append_frame(path, content, mode)
+                syncs = append_frame(path, content, mode)
+                self.sync_calls += syncs
                 if rotate and len(self.paths) == 2:
                     self.paths[0].unlink()
             except OSError as error:
@@ -56,7 +58,7 @@ class Journal:
         with self.lock:
             return {"bytes_written": self.written, "frames_written": self.next_frame - 1,
                     "segments": len(self.paths), "segment_budget": self.ceiling,
-                    "writable": not self.disabled}
+                    "sync_calls": self.sync_calls, "writable": not self.disabled}
 
     def tail(self, limit):
         with self.lock:
