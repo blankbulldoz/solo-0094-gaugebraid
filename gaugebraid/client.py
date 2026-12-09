@@ -8,8 +8,9 @@ from .routes import PREFIX
 
 
 class Client:
-    def __init__(self, origin):
+    def __init__(self, origin, timeout=5):
         self.origin = origin.rstrip("/")
+        self.timeout = timeout
 
     def exchange(self, path, data=None, *, raw=False):
         request = Request(f"{self.origin}{path if raw else PREFIX + path}",
@@ -17,7 +18,7 @@ class Client:
                           headers={"Content-Type": "application/json"} if data is not None else {})
         started = monotonic()
         try:
-            response = urlopen(request, timeout=5)
+            response = urlopen(request, timeout=self.timeout)
         except HTTPError as error:
             response = error
         with response:
